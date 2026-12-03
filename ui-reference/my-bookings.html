@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings — Blue Rent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" href="assets/app.css">
+    <script src="assets/prototype.js" defer></script>
+</head>
+<body class="relative bg-offwhite-base font-body-md text-body-md text-on-surface antialiased min-h-screen overflow-x-hidden flex flex-col">
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute -top-32 -left-20 w-[540px] h-[540px] rounded-full bg-ocean-base/15 blur-[80px]"></div>
+        <div class="absolute top-1/3 -right-32 w-[600px] h-[600px] rounded-full bg-ocean-light/10 blur-[80px]"></div>
+        <div class="absolute -bottom-24 left-1/3 w-[480px] h-[480px] rounded-full bg-coral-base/10 blur-[80px]"></div>
+    </div>
+
+    <header class="fixed top-4 left-0 right-0 z-50 px-margin-sm lg:px-margin pointer-events-none">
+        <div class="max-w-7xl mx-auto">
+            <div class="h-20 w-full rounded-full bg-offwhite-light/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-6 flex items-center justify-between pointer-events-auto border border-offwhite-light/90">
+                <a href="index.html" class="flex items-center gap-space-md">
+                    <img alt="Blue Rent Logo" class="h-9 w-9 rounded-full object-contain bg-offwhite-base p-1" src="../public/images/logos/blue-rent.png">
+                    <span class="font-headline-sm text-headline-sm text-navy-base tracking-tight">Blue Rent</span>
+                </a>
+                <nav class="hidden lg:flex items-center gap-space-lg">
+                    <a href="index.html" class="text-on-surface-variant hover:text-navy-base font-label-pill text-label-pill transition-colors">Home</a>
+                    <a href="rooms.html" class="text-on-surface-variant hover:text-navy-base font-label-pill text-label-pill transition-colors">Explore Rooms</a>
+                    <a href="reserve.html" class="text-on-surface-variant hover:text-navy-base font-label-pill text-label-pill transition-colors">Reserve Now</a>
+                    <a href="booking.html" class="text-on-surface-variant hover:text-navy-base font-label-pill text-label-pill transition-colors">Check Booking</a>
+                    <a href="my-bookings.html" class="bg-primary-container text-on-primary px-space-md py-space-xs rounded-full font-label-pill text-label-pill transition-colors">My Bookings</a>
+                </nav>
+                <div class="flex items-center gap-space-sm">
+                    <a href="my-bookings.html" class="hidden sm:inline-flex items-center gap-2 font-label-pill text-xs h-10 px-4 rounded-full bg-offwhite-base border border-offwhite-dark text-navy-base">
+                        <span class="material-symbols-outlined text-[16px] text-ocean-base">person</span><span>Demo Account</span>
+                    </a>
+                    <a href="index.html" class="inline-flex items-center justify-center font-label-pill text-label-pill h-10 px-space-lg rounded-full bg-coral-base text-offwhite-light hover:bg-coral-dark transition-all shadow-[0_1px_8px_rgba(0,0,0,0.04)]">Logout</a>
+                    <button type="button" onclick="toggleElement('mobile-guest-nav')" class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-navy-base hover:bg-surface-container-high"><span class="material-symbols-outlined text-[22px]">menu</span></button>
+                </div>
+            </div>
+            <div id="mobile-guest-nav" class="hidden lg:hidden mt-2 rounded-lg bg-offwhite-light/95 backdrop-blur-xl border border-offwhite-dark p-4 shadow-xl pointer-events-auto flex flex-col gap-2">
+                <a href="index.html" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Home</a>
+                <a href="rooms.html" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Explore Rooms</a>
+                <a href="reserve.html" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Reserve Now</a>
+                <a href="booking.html" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Check Booking</a>
+                <a href="my-bookings.html" class="px-4 py-2.5 rounded-full font-label-pill text-ocean-base hover:bg-surface-container-low">My Bookings</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 w-full pt-24 flex-1 max-w-7xl mx-auto px-margin-sm lg:px-margin">
+        <div class="py-8 flex flex-col gap-6 pb-16">
+            <div id="mb-toast" class="hidden rounded-full bg-navy-dark text-offwhite-light px-5 py-3 flex items-center justify-between shadow-sm">
+                <span id="mb-toast-msg" class="font-body-sm font-semibold"></span>
+                <button type="button" onclick="hideModal('mb-toast')" class="text-xs font-bold">✕</button>
+            </div>
+
+            <section class="rounded-3xl p-6 sm:p-8 bg-offwhite-light/85 backdrop-blur-xl shadow-xl border border-offwhite-light glass-card-shadow flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-full bg-ocean-base text-offwhite-light flex items-center justify-center font-headline-md font-bold shrink-0 shadow-sm">D</div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-label-eyebrow text-label-eyebrow text-ocean-base uppercase tracking-widest">MY ACCOUNT</span>
+                        </div>
+                        <h1 class="font-headline-md text-headline-md text-navy-base font-bold">Demo Account</h1>
+                        <p class="font-body-sm text-navy-light flex items-center gap-3 flex-wrap">
+                            <span>member@example.com</span><span>·</span><span class="font-data-mono text-xs">+62 812-3456-7890</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="rooms.html" class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-offwhite-base hover:bg-surface-container-high border border-offwhite-dark text-navy-base font-label-pill text-label-pill"><span class="material-symbols-outlined text-[18px] text-ocean-base">apartment</span><span>Explore Rooms</span></a>
+                    <a href="reserve.html" class="inline-flex items-center gap-2 h-11 px-7 rounded-full bg-coral-base hover:bg-coral-dark text-offwhite-light font-label-pill text-label-pill font-bold shadow-sm coral-cta-shadow"><span class="material-symbols-outlined text-[18px]">add</span><span>Book a Room</span></a>
+                </div>
+            </section>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2" id="mb-filters">
+                    <button type="button" onclick="filterMyBookings('all', this)" class="px-4 py-2 rounded-full font-label-pill text-xs bg-ocean-base text-offwhite-light shadow-sm">All Transactions</button>
+                    <button type="button" onclick="filterMyBookings('Pending', this)" class="px-4 py-2 rounded-full font-label-pill text-xs bg-offwhite-light/85 text-navy-base border border-offwhite-dark">Pending</button>
+                    <button type="button" onclick="filterMyBookings('Confirmed', this)" class="px-4 py-2 rounded-full font-label-pill text-xs bg-offwhite-light/85 text-navy-base border border-offwhite-dark">Confirmed</button>
+                    <button type="button" onclick="filterMyBookings('Cancelled', this)" class="px-4 py-2 rounded-full font-label-pill text-xs bg-offwhite-light/85 text-navy-base border border-offwhite-dark">Cancelled</button>
+                </div>
+                <span class="font-data-mono text-xs text-navy-light">2 bookings saved</span>
+            </div>
+
+            <div class="grid grid-cols-1 gap-4">
+                <article data-booking-status="Confirmed" class="rounded-2xl bg-offwhite-light/85 backdrop-blur-xl border border-offwhite-dark p-6 glass-card-shadow flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-ocean-base text-offwhite-light flex items-center justify-center font-data-mono text-xs font-bold shrink-0 shadow-sm">A7K9M</div>
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="font-headline-sm text-navy-base font-bold">Harbor Corner Suite</h2>
+                                <span class="px-2.5 py-0.5 rounded-full bg-offwhite-base text-navy-base font-data-mono text-[11px] font-bold">#204</span>
+                            </div>
+                            <p class="font-body-sm text-navy-light">Sapphire Tower · Dec 04, 2026 → Dec 07, 2026 (3 nights · 2 guests)</p>
+                            <p class="font-body-sm text-xs text-navy-light/80">Guest: Demo Account (member@example.com) · +62 812-3456-7890</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4 lg:justify-end">
+                        <div class="text-left lg:text-right"><span class="font-label-eyebrow text-[10px] text-navy-light uppercase block">Total Paid</span><span class="font-headline-sm font-bold text-coral-base tabular-nums">$435.00</span></div>
+                        <span class="inline-flex items-center gap-1.5 font-label-pill text-xs px-4 py-1.5 rounded-full font-bold bg-ocean-base text-offwhite-light"><span class="w-1.5 h-1.5 rounded-full bg-current"></span>Confirmed</span>
+                        <a href="booking.html?code=A7K9M" class="px-4 py-2 rounded-full bg-offwhite-base border border-offwhite-dark text-navy-base font-label-pill text-xs hover:border-ocean-base">Receipt</a>
+                    </div>
+                </article>
+
+                <article id="card-k4p2x" data-booking-status="Pending" class="rounded-2xl bg-offwhite-light/85 backdrop-blur-xl border border-offwhite-dark p-6 glass-card-shadow flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-ocean-base text-offwhite-light flex items-center justify-center font-data-mono text-xs font-bold shrink-0 shadow-sm">K4P2X</div>
+                        <div class="flex flex-col gap-1">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="font-headline-sm text-navy-base font-bold">Courtyard Garden Room</h2>
+                                <span class="px-2.5 py-0.5 rounded-full bg-offwhite-base text-navy-base font-data-mono text-[11px] font-bold">#105</span>
+                            </div>
+                            <p class="font-body-sm text-navy-light">Azure Courtyard · Dec 06, 2026 → Dec 08, 2026 (2 nights · 1 guest)</p>
+                            <p class="font-body-sm text-xs text-navy-light/80">Guest: Demo Account (member@example.com) · +62 812-3456-7890</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4 lg:justify-end">
+                        <div class="text-left lg:text-right"><span class="font-label-eyebrow text-[10px] text-navy-light uppercase block">Total Paid</span><span class="font-headline-sm font-bold text-coral-base tabular-nums">$164.00</span></div>
+                        <span id="badge-k4p2x" class="inline-flex items-center gap-1.5 font-label-pill text-xs px-4 py-1.5 rounded-full font-bold bg-coral-base/15 text-coral-dark border border-coral-light/40"><span class="w-1.5 h-1.5 rounded-full bg-current"></span>Pending</span>
+                        <a href="booking.html?code=K4P2X" class="px-4 py-2 rounded-full bg-offwhite-base border border-offwhite-dark text-navy-base font-label-pill text-xs hover:border-ocean-base">Receipt</a>
+                        <button id="cancel-k4p2x" type="button" onclick="document.getElementById('card-k4p2x').setAttribute('data-booking-status', 'Cancelled'); document.getElementById('badge-k4p2x').className='inline-flex items-center gap-1.5 font-label-pill text-xs px-4 py-1.5 rounded-full font-bold bg-coral-dark text-offwhite-light'; document.getElementById('badge-k4p2x').innerHTML='<span class=\'w-1.5 h-1.5 rounded-full bg-current\'></span>Cancelled'; this.remove(); showToast('mb-toast', 'mb-toast-msg', 'Booking K4P2X berhasil dibatalkan.');" class="px-4 py-2 rounded-full border border-coral-dark text-coral-dark font-label-pill text-xs font-bold hover:bg-coral-dark hover:text-offwhite-light transition-all">Cancel</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 w-full mt-margin-lg bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-t border-offwhite-dark/60">
+        <div class="max-w-7xl mx-auto px-margin-sm lg:px-margin py-margin-lg flex flex-col md:flex-row items-center justify-between gap-space-md">
+            <div class="flex items-center gap-space-md"><img alt="Blue Rent Logo" class="h-7 w-7 rounded-full object-contain bg-offwhite-base p-0.5" src="../public/images/logos/blue-rent.png"><span class="font-headline-sm text-navy-base">Blue Rent</span></div>
+            <div class="flex items-center gap-space-lg font-body-sm text-on-surface-variant"><a class="hover:text-navy-base" href="rooms.html">Explore Rooms</a><a class="hover:text-navy-base" href="reserve.html">Reserve</a><a class="hover:text-navy-base" href="booking.html">Check Booking</a><a class="hover:text-coral-base font-semibold" href="admin-dashboard.html">Admin PMS</a></div>
+            <div class="font-data-mono text-data-mono text-on-surface-variant">© 2026 Blue Rent Living. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+      function filterMyBookings(status, btn) {
+        document.querySelectorAll('#mb-filters button').forEach((b) => {
+          b.className = b === btn
+            ? 'px-4 py-2 rounded-full font-label-pill text-xs bg-ocean-base text-offwhite-light shadow-sm'
+            : 'px-4 py-2 rounded-full font-label-pill text-xs bg-offwhite-light/85 text-navy-base border border-offwhite-dark';
+        });
+        document.querySelectorAll('[data-booking-status]').forEach((card) => {
+          const match = status === 'all' || card.getAttribute('data-booking-status') === status;
+          card.classList.toggle('hidden', !match);
+        });
+      }
+    </script>
+</body>
+</html>

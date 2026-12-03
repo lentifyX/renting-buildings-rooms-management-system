@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve a Room — Blue Rent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" href="assets/app.css">
+    <script src="assets/prototype.js" defer></script>
+</head>
+<body class="relative bg-offwhite-base font-body-md text-body-md text-on-surface antialiased min-h-screen overflow-x-hidden flex flex-col">
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute -top-32 -left-20 w-[540px] h-[540px] rounded-full bg-ocean-base/15 blur-[80px]"></div>
+        <div class="absolute top-1/3 -right-32 w-[600px] h-[600px] rounded-full bg-ocean-light/10 blur-[80px]"></div>
+        <div class="absolute -bottom-24 left-1/3 w-[480px] h-[480px] rounded-full bg-coral-base/10 blur-[80px]"></div>
+    </div>
+
+    <header class="fixed top-4 left-0 right-0 z-50 px-margin-sm lg:px-margin pointer-events-none">
+        <div class="max-w-7xl mx-auto">
+            <div class="h-20 w-full rounded-full bg-offwhite-light/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-6 flex items-center justify-between pointer-events-auto border border-offwhite-light/90">
+                <a href="index.html" class="flex items-center gap-space-md">
+                    <img alt="Blue Rent Logo" class="h-9 w-9 rounded-full object-contain bg-offwhite-base p-1" src="../public/images/logos/blue-rent.png">
+                    <span class="font-headline-sm text-headline-sm text-navy-base tracking-tight">Blue Rent</span>
+                </a>
+                <nav class="hidden lg:flex items-center gap-space-lg">
+                    <a href="index.html" class="text-on-surface-variant hover:text-navy-base font-label-pill text-label-pill transition-colors">Home</a>
+                    <a href="rooms.html" class="text-on-surface-variant hover:text-navy-base font-label-pill text-label-pill transition-colors">Explore Rooms</a>
+                    <a href="reserve.html" class="bg-primary-container text-on-primary px-space-md py-space-xs rounded-full font-label-pill text-label-pill transition-colors">Reserve Now</a>
+                    <a href="booking.html" class="text-on-surface-variant hover:text-navy-base font-label-pill text-label-pill transition-colors">Check Booking</a>
+                </nav>
+                <div class="flex items-center gap-space-sm">
+                    <a href="register.html" class="hidden sm:inline-flex items-center justify-center font-label-pill text-label-pill h-10 px-space-lg rounded-full bg-offwhite-base border border-offwhite-dark text-navy-base hover:border-ocean-base transition-all">Register</a>
+                    <a href="login.html" class="inline-flex items-center justify-center font-label-pill text-label-pill h-10 px-space-lg rounded-full bg-coral-base text-offwhite-light hover:bg-coral-dark transition-all shadow-[0_1px_8px_rgba(0,0,0,0.04)]">Login</a>
+                    <button type="button" onclick="toggleElement('mobile-guest-nav')" class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-navy-base hover:bg-surface-container-high"><span class="material-symbols-outlined text-[22px]">menu</span></button>
+                </div>
+            </div>
+            <div id="mobile-guest-nav" class="hidden lg:hidden mt-2 rounded-lg bg-offwhite-light/95 backdrop-blur-xl border border-offwhite-dark p-4 shadow-xl pointer-events-auto flex flex-col gap-2">
+                <a href="index.html" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Home</a>
+                <a href="rooms.html" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Explore Rooms</a>
+                <a href="reserve.html" class="px-4 py-2.5 rounded-full font-label-pill text-ocean-base hover:bg-surface-container-low">Reserve Now</a>
+                <a href="booking.html" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Check Booking</a>
+                <a href="login.html" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Login</a>
+                <a href="register.html" class="px-4 py-2.5 rounded-full font-label-pill text-coral-base hover:bg-surface-container-low">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 w-full pt-24 flex-1 max-w-7xl mx-auto px-margin-sm lg:px-margin">
+        <div class="py-10 flex flex-col gap-8">
+            <div class="flex flex-col gap-2">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-coral-base"></span>
+                    <span class="font-label-eyebrow text-label-eyebrow text-coral-base uppercase tracking-wider">DIRECT CHECKOUT</span>
+                </div>
+                <h1 class="font-headline-lg text-headline-lg text-navy-base tracking-tight">Reserve Your Stay</h1>
+                <p class="font-body-md text-navy-light max-w-2xl">Choose an available room, confirm your dates, and receive an instant booking code with real-time double-booking protection.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+                <section class="lg:col-span-7 flex flex-col gap-space-lg">
+                    <!-- Checkout Form -->
+                    <form id="reserve-form" class="bg-offwhite-light/85 backdrop-blur-[20px] rounded-lg p-margin lg:p-margin-lg glass-card-shadow border border-offwhite-light flex flex-col gap-space-lg">
+                        <div class="flex flex-wrap items-start justify-between gap-space-sm pb-space-xs">
+                            <div class="flex flex-col gap-space-xs">
+                                <span class="font-label-eyebrow text-label-eyebrow text-coral-base uppercase tracking-wider">INSTANT RESERVATION</span>
+                                <h2 class="font-headline-lg text-headline-lg text-navy-base tracking-tight">Complete Your Stay Details</h2>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-space-xs">
+                            <label class="font-label-eyebrow text-label-eyebrow uppercase text-navy-base" for="res-room">Selected Room</label>
+                            <div class="rounded-DEFAULT bg-offwhite-light/95 px-4 py-3 flex items-center gap-3 glass-input-box">
+                                <div class="w-10 h-10 rounded-full bg-ocean-base/10 flex items-center justify-center shrink-0 text-ocean-base"><span class="material-symbols-outlined text-[22px]">bed</span></div>
+                                <select id="res-room" class="w-full bg-transparent font-body-md font-semibold text-navy-base focus:outline-none cursor-pointer">
+                                    <option value="105">Azure Courtyard — Courtyard Garden Room (#105 · Max 2 guests · $82/night)</option>
+                                    <option value="101">Sapphire Tower — Sapphire Studio Loft (#101 · Max 2 guests · $95/night)</option>
+                                    <option value="801">Cobalt Skyline Suites — Cobalt Executive Pod (#801 · Max 2 guests · $125/night)</option>
+                                    <option value="204" selected>Sapphire Tower — Harbor Corner Suite (#204 · Max 4 guests · $145/night)</option>
+                                    <option value="302">Azure Courtyard — Azure Deluxe Suite (#302 · Max 5 guests · $180/night)</option>
+                                    <option value="1102">Cobalt Skyline Suites — Executive Panoramic Suite (#1102 · Max 6 guests · $210/night)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-space-xs">
+                            <label class="font-label-eyebrow text-label-eyebrow uppercase text-navy-base">Stay Period &amp; Party</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-sm">
+                                <div class="rounded-DEFAULT bg-offwhite-light/90 p-space-sm flex flex-col gap-1 glass-input-box">
+                                    <span class="font-label-eyebrow text-[10px] text-on-surface-variant uppercase tracking-wider">Check-In Date</span>
+                                    <div class="flex items-center gap-2 text-navy-base"><span class="material-symbols-outlined text-ocean-base text-[18px]">calendar_today</span><input id="res-checkin" type="date" value="2026-12-10" class="w-full bg-transparent font-data-mono text-xs font-medium text-navy-base focus:outline-none"></div>
+                                </div>
+                                <div class="rounded-DEFAULT bg-offwhite-light/90 p-space-sm flex flex-col gap-1 glass-input-box">
+                                    <span class="font-label-eyebrow text-[10px] text-on-surface-variant uppercase tracking-wider">Check-Out Date</span>
+                                    <div class="flex items-center gap-2 text-navy-base"><span class="material-symbols-outlined text-ocean-base text-[18px]">event</span><input id="res-checkout" type="date" value="2026-12-13" class="w-full bg-transparent font-data-mono text-xs font-medium text-navy-base focus:outline-none"></div>
+                                </div>
+                                <div class="rounded-DEFAULT bg-offwhite-light/90 p-space-sm flex flex-col gap-1 glass-input-box">
+                                    <span class="font-label-eyebrow text-[10px] text-on-surface-variant uppercase tracking-wider">Arrival Time</span>
+                                    <div class="flex items-center gap-2 text-navy-base"><span class="material-symbols-outlined text-ocean-base text-[18px]">schedule</span><input id="res-time" type="time" value="14:00" class="w-full bg-transparent font-data-mono text-xs font-medium text-navy-base focus:outline-none"></div>
+                                </div>
+                                <div class="rounded-DEFAULT bg-offwhite-light/90 p-space-sm flex flex-col gap-1 glass-input-box">
+                                    <span class="font-label-eyebrow text-[10px] text-on-surface-variant uppercase tracking-wider">Guests</span>
+                                    <div class="flex items-center gap-2 text-navy-base"><span class="material-symbols-outlined text-ocean-base text-[18px]">group</span><input id="res-guests" type="number" value="2" min="1" max="6" class="w-full bg-transparent font-body-sm font-semibold text-navy-base focus:outline-none"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-space-xs">
+                            <label class="font-label-eyebrow text-label-eyebrow uppercase text-navy-base">Guest Contact Profile</label>
+                            <div class="grid grid-cols-1 gap-space-sm">
+                                <div class="flex flex-col gap-1 bg-offwhite-light/90 rounded-DEFAULT p-space-sm glass-input-box">
+                                    <span class="font-label-eyebrow text-[10px] text-on-surface-variant uppercase">Full Name</span>
+                                    <div class="flex items-center gap-2"><span class="material-symbols-outlined text-ocean-light text-[18px]">person</span><input id="res-name" type="text" required placeholder="Sora Takahashi" value="Sora Takahashi" class="w-full bg-transparent font-body-md text-navy-base focus:outline-none"></div>
+                                </div>
+                                <div class="flex flex-col gap-1 bg-offwhite-light/90 rounded-DEFAULT p-space-sm glass-input-box">
+                                    <span class="font-label-eyebrow text-[10px] text-on-surface-variant uppercase">Email Address</span>
+                                    <div class="flex items-center gap-2"><span class="material-symbols-outlined text-ocean-light text-[18px]">mail</span><input id="res-email" type="email" required placeholder="sora.takahashi@example.com" value="sora.takahashi@example.com" class="w-full bg-transparent font-body-md text-navy-base focus:outline-none"></div>
+                                </div>
+                                <div class="flex flex-col gap-1 bg-offwhite-light/90 rounded-DEFAULT p-space-sm glass-input-box">
+                                    <span class="font-label-eyebrow text-[10px] text-on-surface-variant uppercase">Phone (Optional)</span>
+                                    <div class="flex items-center gap-2"><span class="material-symbols-outlined text-ocean-light text-[18px]">call</span><input id="res-phone" type="tel" placeholder="+62 812-3456-7890" value="+62 812-3456-7890" class="w-full bg-transparent font-body-md text-navy-base focus:outline-none"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-space-xs">
+                            <div class="flex items-center justify-between"><label class="font-label-eyebrow text-label-eyebrow uppercase text-navy-base" for="res-notes">Personal Preferences &amp; Requests</label><span class="font-data-mono text-data-mono text-on-surface-variant">Optional</span></div>
+                            <div class="bg-offwhite-light/90 rounded-DEFAULT p-space-sm glass-input-box">
+                                <textarea id="res-notes" rows="3" placeholder="Quiet high-floor preference, estimated arrival details..." class="w-full bg-transparent font-body-md text-navy-base focus:outline-none resize-none"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="pt-space-xs">
+                            <button type="submit" class="w-full rounded-full py-4 px-space-lg bg-coral-base hover:bg-coral-dark text-offwhite-light font-headline-sm text-headline-sm transition-all coral-cta-shadow flex items-center justify-center gap-space-sm cursor-pointer">
+                                <span>Confirm &amp; Submit Reservation</span>
+                                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Booking Confirmation Receipt (Shown after submit) -->
+                    <div id="reserve-receipt" class="hidden rounded-3xl p-8 bg-offwhite-light/85 backdrop-blur-xl shadow-xl border border-offwhite-light/90 relative overflow-hidden glass-card-shadow">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-offwhite-dark">
+                            <div class="flex items-center gap-4">
+                                <div class="rounded-2xl w-12 h-12 flex items-center justify-center bg-ocean-base text-offwhite-light shrink-0 shadow-sm"><span class="material-symbols-outlined text-[26px]">check</span></div>
+                                <div>
+                                    <span class="font-label-eyebrow text-label-eyebrow text-ocean-base tracking-widest uppercase">RESERVATION SUBMITTED</span>
+                                    <h2 class="font-headline-md text-headline-md text-navy-base font-bold tracking-tight mt-0.5 flex items-center gap-2 flex-wrap">
+                                        <span>Booking</span>
+                                        <span id="rcpt-code" class="font-data-mono text-[18px] text-ocean-base bg-ocean-base/10 px-2.5 py-1 rounded-lg border border-ocean-base/15">A7K9M</span>
+                                    </h2>
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 font-label-pill text-label-pill px-4 py-1.5 rounded-full bg-coral-base/15 text-coral-dark font-bold border border-coral-light/40">
+                                <span class="w-2 h-2 rounded-full bg-coral-base"></span>Pending
+                            </span>
+                        </div>
+                        <div class="rounded-2xl bg-offwhite-light/90 border border-offwhite-dark p-6 grid grid-cols-1 md:grid-cols-2 gap-6 my-6 shadow-sm">
+                            <div class="flex flex-col gap-1"><span class="font-label-eyebrow text-navy-light uppercase">PRIMARY GUEST</span><span id="rcpt-guest" class="font-headline-sm text-navy-base font-bold">Sora Takahashi</span><span id="rcpt-email" class="font-body-sm text-on-surface-variant">sora@example.com</span></div>
+                            <div class="flex flex-col gap-1"><span class="font-label-eyebrow text-navy-light uppercase">ACCOMMODATION</span><span id="rcpt-room" class="font-headline-sm text-navy-base font-bold">Harbor Corner Suite</span><span id="rcpt-building" class="font-body-sm text-on-surface-variant">Sapphire Tower · Room #204</span></div>
+                            <div class="flex flex-col gap-1"><span class="font-label-eyebrow text-navy-light uppercase">STAY WINDOW</span><span class="font-headline-sm text-body-md text-navy-base font-bold tabular-nums">Dec 10, 2026 → Dec 13, 2026</span><span id="rcpt-nights" class="font-body-sm text-on-surface-variant">3 nights · Check-in 14:00</span></div>
+                            <div class="flex flex-col gap-1"><span class="font-label-eyebrow text-navy-light uppercase">TOTAL PAYABLE</span><span id="rcpt-total" class="font-headline-md font-bold text-coral-base tabular-nums">$435.00</span><span class="font-body-sm text-on-surface-variant">All taxes &amp; fees included</span></div>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button type="button" onclick="document.getElementById('reserve-receipt').classList.add('hidden'); document.getElementById('reserve-form').classList.remove('hidden');" class="inline-flex items-center gap-2 h-11 px-7 rounded-full bg-coral-base hover:bg-coral-dark text-offwhite-light font-label-pill font-bold shadow-md"><span class="material-symbols-outlined text-[18px]">add</span><span>Make Another Reservation</span></button>
+                            <a href="booking.html?code=A7K9M" class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-offwhite-base hover:bg-surface-container-high border border-offwhite-dark text-navy-base font-label-pill font-semibold"><span class="material-symbols-outlined text-[18px] text-ocean-base">search</span><span>Track Booking Status</span></a>
+                            <a href="my-bookings.html" class="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-ocean-base hover:bg-ocean-dark text-offwhite-light font-label-pill font-semibold"><span class="material-symbols-outlined text-[18px]">receipt_long</span><span>My Bookings</span></a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RIGHT COLUMN: Sticky Price Summary (No "NO HIDDEN FEES" label per revision) -->
+                <aside class="lg:col-span-5 lg:sticky lg:top-28 flex flex-col gap-space-md">
+                    <div class="bg-offwhite-light/85 backdrop-blur-[20px] rounded-lg p-margin glass-card-shadow border border-offwhite-light flex flex-col gap-space-md">
+                        <div class="flex items-center justify-between gap-2 pb-space-xs">
+                            <h3 class="font-headline-md text-headline-md text-navy-base">Price Summary</h3>
+                        </div>
+
+                        <div class="flex items-center gap-space-md p-space-sm bg-offwhite-light rounded-DEFAULT glass-input-box">
+                            <div class="w-20 h-20 rounded-DEFAULT overflow-hidden shrink-0 bg-surface-container">
+                                <img id="sum-room-img" class="w-full h-full object-cover" alt="Selected Room" src="../public/images/home-page/slider/OIP.jpeg">
+                            </div>
+                            <div class="flex flex-col min-w-0">
+                                <span id="sum-building" class="font-label-eyebrow text-label-eyebrow text-ocean-base uppercase">Sapphire Tower</span>
+                                <span id="sum-room-title" class="font-headline-sm text-headline-sm text-navy-base truncate">Harbor Corner Suite</span>
+                                <span id="sum-room-meta" class="font-data-mono text-data-mono text-ocean-light">Room #204 · Floor 2 · Max 4 guests</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-space-sm">
+                            <div class="flex items-center justify-between text-navy-base">
+                                <span id="sum-rate-label" class="font-body-md text-body-md text-on-surface-variant">Nightly Accommodation ($145.00 × 3 nights)</span>
+                                <span id="sum-base" class="font-data-mono text-data-mono font-medium text-navy-base tabular-nums">$435.00</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span class="font-body-md text-body-md text-on-surface-variant">Cleaning &amp; Service Fee</span>
+                                <span class="font-label-pill text-label-pill text-ocean-base">$0.00 (Complimentary)</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-space-md mt-space-xs bg-surface-container/60 -mx-margin p-margin rounded-b-lg flex items-end justify-between">
+                            <div class="flex flex-col">
+                                <span class="font-headline-sm text-headline-sm text-navy-base">Total Stay Estimate</span>
+                                <span class="font-body-sm text-body-sm text-ocean-light">Taxes and fees included</span>
+                            </div>
+                            <div class="text-right">
+                                <span id="sum-total" class="font-headline-lg text-headline-lg font-bold text-coral-base block leading-none tabular-nums">$435.00</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-space-xs pt-space-xs text-on-surface-variant font-body-sm text-body-sm">
+                            <div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-ocean-base/15 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[13px] text-ocean-base">check</span></div><span>Direct PMS synchronization &amp; immediate booking code issuance</span></div>
+                            <div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-ocean-base/15 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[13px] text-ocean-base">check</span></div><span>Real-time double-booking conflict protection</span></div>
+                            <div class="flex items-center gap-2"><div class="w-4 h-4 rounded-full bg-ocean-base/15 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[13px] text-ocean-base">check</span></div><span>Self-service reservation status tracking anytime</span></div>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <footer class="relative z-10 w-full mt-margin-lg bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-t border-offwhite-dark/60">
+        <div class="max-w-7xl mx-auto px-margin-sm lg:px-margin py-margin-lg flex flex-col md:flex-row items-center justify-between gap-space-md">
+            <div class="flex items-center gap-space-md"><img alt="Blue Rent Logo" class="h-7 w-7 rounded-full object-contain bg-offwhite-base p-0.5" src="../public/images/logos/blue-rent.png"><span class="font-headline-sm text-navy-base">Blue Rent</span></div>
+            <div class="flex items-center gap-space-lg font-body-sm text-on-surface-variant"><a class="hover:text-navy-base" href="rooms.html">Explore Rooms</a><a class="hover:text-navy-base" href="reserve.html">Reserve</a><a class="hover:text-navy-base" href="booking.html">Check Booking</a><a class="hover:text-coral-base font-semibold" href="admin-dashboard.html">Admin PMS</a></div>
+            <div class="font-data-mono text-data-mono text-on-surface-variant">© 2026 Blue Rent Living. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

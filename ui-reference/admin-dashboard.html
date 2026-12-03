@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive Dashboard — Blue Rent PMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" href="assets/app.css">
+    <script src="assets/prototype.js" defer></script>
+</head>
+<body class="bg-offwhite-base font-body-md text-on-surface antialiased overflow-x-hidden">
+    <aside id="admin-sidebar" class="fixed left-0 top-0 h-screen w-[260px] bg-offwhite-light/90 backdrop-blur-xl border-r border-offwhite-dark z-50 flex flex-col justify-between p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] -translate-x-full lg:translate-x-0 transition-transform duration-200">
+        <div class="flex flex-col gap-space-md w-full">
+            <div class="flex items-center justify-between px-space-xs pb-space-sm border-b border-offwhite-dark">
+                <a href="admin-dashboard.html" class="flex items-center gap-space-sm">
+                    <div class="w-9 h-9 rounded-full bg-ocean-base flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">domain</span></div>
+                    <div>
+                        <div class="font-headline-sm text-body-sm text-navy-base font-bold tracking-tight">Blue Rent PMS</div>
+                        <div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-ocean-base"></span><span class="font-label-eyebrow text-[10px] text-navy-light uppercase">Online</span></div>
+                    </div>
+                </a>
+                <button type="button" onclick="document.getElementById('admin-sidebar').classList.add('-translate-x-full')" class="lg:hidden w-8 h-8 rounded-full bg-offwhite-base flex items-center justify-center text-navy-base"><span class="material-symbols-outlined text-[18px]">close</span></button>
+            </div>
+
+            <nav class="flex flex-col gap-space-xs overflow-y-auto max-h-[calc(100vh-210px)] pr-1">
+                <a href="admin-dashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded-full font-label-pill transition-all bg-ocean-base text-on-primary font-bold shadow-sm">
+                    <span class="material-symbols-outlined text-[18px]">space_dashboard</span><span>Dashboard</span>
+                </a>
+                <div class="pt-2 pb-1 px-3 font-label-eyebrow text-navy-light tracking-wider uppercase opacity-75">Operations</div>
+                <a href="admin-reservations.html" class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-full font-label-pill transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface">
+                    <span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">calendar_month</span><span>Reservations</span></span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-coral-base text-offwhite-light">1</span>
+                </a>
+                <div class="pt-2 pb-1 px-3 font-label-eyebrow text-navy-light tracking-wider uppercase opacity-75">Property Catalog</div>
+                <a href="admin-buildings.html" class="flex items-center gap-2.5 px-3 py-2 rounded-full font-label-pill transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">apartment</span><span>Buildings</span></a>
+                <a href="admin-rooms.html" class="flex items-center gap-2.5 px-3 py-2 rounded-full font-label-pill transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">bed</span><span>Rooms</span></a>
+                <div class="pt-2 pb-1 px-3 font-label-eyebrow text-navy-light tracking-wider uppercase opacity-75">Access &amp; Settings</div>
+                <a href="admin-users.html" class="flex items-center gap-2.5 px-3 py-2 rounded-full font-label-pill transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">group</span><span>Users &amp; Roles</span></a>
+                <a href="admin-settings.html" class="flex items-center gap-2.5 px-3 py-2 rounded-full font-label-pill transition-all text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a>
+            </nav>
+        </div>
+
+        <div class="pt-space-sm border-t border-offwhite-dark">
+            <div class="flex items-center justify-between p-2 rounded-full bg-offwhite-base border border-offwhite-dark">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-8 h-8 rounded-full bg-ocean-base flex items-center justify-center text-on-primary font-headline-sm text-body-sm font-bold shrink-0">AB</div>
+                    <div class="flex flex-col min-w-0"><span class="font-label-pill text-body-sm text-navy-base font-bold leading-tight truncate">Admin Blue Rent</span><span class="font-label-eyebrow text-[10px] text-navy-light uppercase">Admin</span></div>
+                </div>
+                <a href="login.html" title="Sign Out" class="w-8 h-8 rounded-full hover:bg-coral-base hover:text-offwhite-light text-navy-light flex items-center justify-center transition-colors"><span class="material-symbols-outlined text-[18px]">logout</span></a>
+            </div>
+        </div>
+    </aside>
+
+    <div class="lg:pl-[260px]">
+        <header class="fixed top-0 left-0 lg:left-[260px] right-0 h-16 bg-offwhite-light/85 backdrop-blur-xl border-b border-offwhite-dark z-40 flex items-center justify-between px-space-md lg:px-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.03)]">
+            <div class="flex items-center gap-space-md">
+                <button type="button" onclick="document.getElementById('admin-sidebar').classList.toggle('-translate-x-full')" class="lg:hidden w-9 h-9 rounded-full bg-offwhite-base border border-offwhite-dark flex items-center justify-center text-navy-base"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+                <a href="admin-reservations.html" class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-offwhite-base border border-offwhite-dark text-navy-light font-body-sm hover:border-ocean-base transition-colors">
+                    <span class="material-symbols-outlined text-[16px]">search</span><span class="text-xs text-navy-light/70">Search reservations, rooms, guests...</span>
+                </a>
+            </div>
+            <div class="flex items-center gap-space-sm sm:gap-space-md">
+                <a href="admin-reservations.html" class="relative flex items-center" title="Pending Reservations">
+                    <span class="w-9 h-9 rounded-full bg-offwhite-base border border-offwhite-dark flex items-center justify-center text-navy-base"><span class="material-symbols-outlined text-[18px]">notifications</span></span>
+                    <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-coral-base text-on-error font-data-mono text-[9px] font-bold flex items-center justify-center">1</span>
+                </a>
+                <a class="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-offwhite-dark bg-offwhite-light text-navy-base font-label-pill text-body-sm hover:border-ocean-base hover:text-ocean-base transition-colors" href="index.html">
+                    <span>View Guest Portal</span><span class="material-symbols-outlined text-[14px]">north_east</span>
+                </a>
+                <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-label-pill text-xs font-bold">AB</div>
+            </div>
+        </header>
+
+        <main class="pt-24 px-space-md lg:px-space-xl pb-16">
+            <div class="flex flex-col w-full gap-space-lg">
+                <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md pb-space-xs">
+                    <div class="flex flex-col gap-1">
+                        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-ocean-base"></span><span class="font-label-eyebrow text-label-eyebrow uppercase text-ocean-base tracking-widest">OPERATIONS OVERVIEW</span></div>
+                        <h1 class="font-headline-md text-headline-md text-navy-base tracking-tight font-bold">Executive PMS Control Center</h1>
+                        <p class="font-body-md text-body-md text-navy-light/80">Live performance, property occupancy, and real-time reservation dispatch.</p>
+                    </div>
+                    <div class="flex items-center flex-wrap gap-2.5">
+                        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-offwhite-light/90 backdrop-blur-xl border border-offwhite-dark shadow-sm">
+                            <span class="material-symbols-outlined text-[18px] text-ocean-base">today</span><span class="font-body-sm font-bold text-navy-base">Today: Dec 03, 2026</span><span class="w-1.5 h-1.5 rounded-full bg-ocean-base"></span>
+                        </div>
+                        <a href="admin-reservations.html" class="flex items-center gap-2 px-5 py-2 rounded-full bg-coral-base hover:bg-coral-dark text-offwhite-light font-label-pill text-label-pill transition-all coral-cta-shadow">
+                            <span class="material-symbols-outlined text-[18px]">calendar_month</span><span>Manage Reservations</span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- 3 KPI Cards -->
+                <section class="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+                    <div class="relative overflow-hidden rounded-2xl bg-offwhite-light/85 backdrop-blur-xl border border-offwhite-dark p-6 glass-card-shadow flex flex-col justify-between h-full">
+                        <div class="flex items-center justify-between pb-4"><span class="font-label-pill text-navy-light uppercase tracking-wider">Active Buildings &amp; Rooms</span><div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-ocean-base"><span class="material-symbols-outlined text-[20px]">apartment</span></div></div>
+                        <div class="flex flex-col gap-3">
+                            <div class="font-headline-lg text-headline-lg text-navy-base font-bold tabular-nums">6 / 6 Ready</div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ocean-base text-on-primary font-label-pill text-body-sm font-semibold w-fit"><span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed"></span>3 Active Properties</span>
+                        </div>
+                    </div>
+
+                    <div class="relative overflow-hidden rounded-2xl bg-offwhite-light/85 backdrop-blur-xl border border-offwhite-dark p-6 glass-card-shadow flex flex-col justify-between h-full">
+                        <div class="flex items-center justify-between pb-4"><span class="font-label-pill text-navy-light uppercase tracking-wider">Active Reservations</span><div class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-ocean-light"><span class="material-symbols-outlined text-[20px]">hotel</span></div></div>
+                        <div class="flex flex-col gap-3">
+                            <div class="font-headline-lg text-headline-lg text-navy-base font-bold tabular-nums">4 Recorded</div>
+                            <div class="flex items-center flex-wrap gap-2"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-ocean-light text-on-primary font-label-pill text-body-sm font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-offwhite-light"></span>Today's Occupancy: 17%</span><span class="font-body-sm text-navy-light/80">1 pending</span></div>
+                        </div>
+                    </div>
+
+                    <div class="relative overflow-hidden rounded-2xl bg-offwhite-light/85 backdrop-blur-xl border border-offwhite-dark p-6 glass-card-shadow flex flex-col justify-between h-full">
+                        <div class="flex items-center justify-between pb-4"><span class="font-label-pill text-navy-light uppercase tracking-wider">Gross Booking Revenue</span><div class="w-8 h-8 rounded-full bg-secondary-fixed/50 flex items-center justify-center text-coral-base"><span class="material-symbols-outlined text-[20px]">payments</span></div></div>
+                        <div class="flex flex-col gap-3">
+                            <div class="font-headline-lg text-headline-lg text-coral-base font-bold tabular-nums">$1,259.00</div>
+                            <div class="flex items-center flex-wrap gap-2"><span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-coral-dark font-label-pill text-body-sm font-semibold"><span class="material-symbols-outlined text-[14px]">verified</span>Confirmed &amp; Active</span><span class="font-body-sm text-navy-light/80">Excludes cancelled</span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Solid Bar Chart (Zero Gradients) -->
+                <section class="rounded-2xl bg-offwhite-light/85 backdrop-blur-xl border border-offwhite-dark p-6 glass-card-shadow flex flex-col justify-between">
+                    <div class="flex items-center justify-between pb-1 flex-wrap gap-2">
+                        <div><h2 class="font-headline-sm text-navy-base font-bold">Reservations by Status &amp; Room Demand</h2><p class="font-body-sm text-navy-light/80">Live distribution across booking lifecycle</p></div>
+                        <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-low text-navy-light font-body-sm text-[12px] font-semibold"><span>Live Database Sync</span></div>
+                    </div>
+                    <div class="mt-8 pt-4 pb-2 border-b border-offwhite-dark">
+                        <div class="h-56 flex items-end justify-between gap-4 px-4 sm:px-8">
+                            <div class="flex-1 flex flex-col items-center h-full justify-end"><span class="font-body-sm text-[12px] font-bold text-navy-base mb-2 tabular-nums">1</span><div class="w-full max-w-[56px] bg-coral-light rounded-t-lg" style="height: 75%;"></div><span class="font-label-pill text-[11px] text-navy-light mt-2.5 font-semibold">Pending</span></div>
+                            <div class="flex-1 flex flex-col items-center h-full justify-end"><span class="font-body-sm text-[12px] font-bold text-navy-base mb-2 tabular-nums">1</span><div class="w-full max-w-[56px] bg-ocean-light rounded-t-lg" style="height: 75%;"></div><span class="font-label-pill text-[11px] text-navy-light mt-2.5 font-semibold">Confirmed</span></div>
+                            <div class="flex-1 flex flex-col items-center h-full justify-end"><span class="font-body-sm text-[12px] font-bold text-navy-base mb-2 tabular-nums">1</span><div class="w-full max-w-[56px] bg-ocean-base rounded-t-lg" style="height: 75%;"></div><span class="font-label-pill text-[11px] text-navy-light mt-2.5 font-semibold">Checked In</span></div>
+                            <div class="flex-1 flex flex-col items-center h-full justify-end"><span class="font-body-sm text-[12px] font-bold text-navy-base mb-2 tabular-nums">1</span><div class="w-full max-w-[56px] bg-navy-base rounded-t-lg" style="height: 75%;"></div><span class="font-label-pill text-[11px] text-navy-light mt-2.5 font-semibold">Completed</span></div>
+                            <div class="flex-1 flex flex-col items-center h-full justify-end"><span class="font-body-sm text-[12px] font-bold text-navy-base mb-2 tabular-nums">0</span><div class="w-full max-w-[56px] bg-coral-dark rounded-t-lg" style="height: 12%;"></div><span class="font-label-pill text-[11px] text-navy-light mt-2.5 font-semibold">Cancelled</span></div>
+                        </div>
+                    </div>
+                    <div class="pt-5 flex flex-wrap items-center gap-y-2 gap-x-5">
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-[3px] bg-coral-light"></span><span class="font-body-sm text-navy-base font-semibold">Pending (1)</span></div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-[3px] bg-ocean-light"></span><span class="font-body-sm text-navy-base font-semibold">Confirmed (1)</span></div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-[3px] bg-ocean-base"></span><span class="font-body-sm text-navy-base font-semibold">Checked In (1)</span></div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-[3px] bg-navy-base"></span><span class="font-body-sm text-navy-base font-semibold">Completed (1)</span></div>
+                        <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-[3px] bg-coral-dark"></span><span class="font-body-sm text-navy-base font-semibold">Cancelled (0)</span></div>
+                    </div>
+                </section>
+
+                <!-- Upcoming Arrivals -->
+                <section class="rounded-2xl bg-offwhite-light/85 backdrop-blur-xl border border-offwhite-dark p-6 glass-card-shadow flex flex-col gap-space-md">
+                    <div class="flex items-center justify-between pb-2 border-b border-offwhite-dark">
+                        <div><h2 class="font-headline-sm text-navy-base font-bold">Upcoming Arrivals &amp; Active Stays</h2><p class="font-body-sm text-navy-light/80">Latest reservation bookings synchronized from Guest Portal &amp; Front Desk</p></div>
+                        <a href="admin-reservations.html" class="font-label-pill text-xs text-ocean-base hover:text-ocean-dark">View All →</a>
+                    </div>
+                    <div class="flex flex-col gap-2.5">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-xl bg-surface-container-low border border-offwhite-dark">
+                            <div class="flex items-center gap-3 min-w-[200px]"><div class="w-10 h-10 rounded-full bg-ocean-base/10 flex items-center justify-center text-ocean-base shrink-0"><span class="material-symbols-outlined text-[20px]">door_front</span></div><div class="flex flex-col"><span class="font-headline-sm text-body-sm font-bold text-navy-base">Room #204</span><span class="font-label-eyebrow text-[11px] text-navy-light uppercase">Sapphire Tower</span></div></div>
+                            <div class="flex flex-col min-w-[180px]"><span class="font-body-md text-navy-base font-bold">Demo Account</span><span class="font-body-sm text-navy-light/75 font-data-mono text-xs">A7K9M · 2 Guests</span></div>
+                            <div class="flex flex-col min-w-[160px] text-body-sm tabular-nums"><div class="flex items-center gap-1.5 text-navy-light"><span class="text-xs font-semibold uppercase">Check-in:</span><span class="font-bold text-navy-base">Dec 04, 2026</span></div><div class="flex items-center gap-1.5 text-navy-light"><span class="text-xs font-semibold uppercase">Check-out:</span><span class="font-bold text-navy-base">Dec 07, 2026</span></div></div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-pill text-[11px] font-bold uppercase bg-ocean-base text-on-primary"><span class="w-1.5 h-1.5 rounded-full bg-offwhite-light"></span>Confirmed</span>
+                            <a href="admin-reservations.html" class="font-label-pill text-xs font-bold text-ocean-base hover:underline">Manage →</a>
+                        </div>
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 p-4 rounded-xl bg-surface-container-low border border-offwhite-dark">
+                            <div class="flex items-center gap-3 min-w-[200px]"><div class="w-10 h-10 rounded-full bg-ocean-base/10 flex items-center justify-center text-ocean-base shrink-0"><span class="material-symbols-outlined text-[20px]">door_front</span></div><div class="flex flex-col"><span class="font-headline-sm text-body-sm font-bold text-navy-base">Room #105</span><span class="font-label-eyebrow text-[11px] text-navy-light uppercase">Azure Courtyard</span></div></div>
+                            <div class="flex flex-col min-w-[180px]"><span class="font-body-md text-navy-base font-bold">Demo Account</span><span class="font-body-sm text-navy-light/75 font-data-mono text-xs">K4P2X · 1 Guest</span></div>
+                            <div class="flex flex-col min-w-[160px] text-body-sm tabular-nums"><div class="flex items-center gap-1.5 text-navy-light"><span class="text-xs font-semibold uppercase">Check-in:</span><span class="font-bold text-navy-base">Dec 06, 2026</span></div><div class="flex items-center gap-1.5 text-navy-light"><span class="text-xs font-semibold uppercase">Check-out:</span><span class="font-bold text-navy-base">Dec 08, 2026</span></div></div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label-pill text-[11px] font-bold uppercase bg-coral-light text-on-primary"><span class="w-1.5 h-1.5 rounded-full bg-offwhite-light"></span>Pending</span>
+                            <a href="admin-reservations.html" class="font-label-pill text-xs font-bold text-ocean-base hover:underline">Manage →</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

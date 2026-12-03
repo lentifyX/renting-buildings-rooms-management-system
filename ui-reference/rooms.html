@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Rooms — Blue Rent</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" href="assets/app.css">
+    <script src="assets/prototype.js" defer></script>
+</head>
+<body class="relative bg-offwhite-base font-body-md text-body-md text-on-surface antialiased min-h-screen overflow-x-hidden flex flex-col">
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <div class="absolute -top-32 -left-20 w-[540px] h-[540px] rounded-full bg-ocean-base/15 blur-[80px]"></div>
+        <div class="absolute top-1/3 -right-32 w-[600px] h-[600px] rounded-full bg-ocean-light/10 blur-[80px]"></div>
+        <div class="absolute -bottom-24 left-1/3 w-[480px] h-[480px] rounded-full bg-coral-base/10 blur-[80px]"></div>
+    </div>
+
+    <header class="fixed top-4 left-0 right-0 z-50 px-margin-sm lg:px-margin pointer-events-none">
+        <div class="max-w-7xl mx-auto">
+            <div class="h-20 w-full rounded-full bg-offwhite-light/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-6 flex items-center justify-between pointer-events-auto border border-offwhite-light/90">
+                <a href="index.html" class="flex items-center gap-space-md">
+                    <img alt="Blue Rent Logo" class="h-9 w-9 rounded-full object-contain bg-offwhite-base p-1" src="../public/images/logos/blue-rent.png">
+                    <span class="font-headline-sm text-headline-sm text-navy-base tracking-tight">Blue Rent</span>
+                </a>
+                <nav class="hidden lg:flex items-center gap-space-lg">
+                    <a href="index.html" class="text-on-surface-variant hover:text-navy-base font-label-pill text-label-pill transition-colors">Home</a>
+                    <a href="rooms.html" class="bg-primary-container text-on-primary px-space-md py-space-xs rounded-full font-label-pill text-label-pill transition-colors">Explore Rooms</a>
+                    <a href="reserve.html" class="text-on-surface-variant hover:text-navy-base font-label-pill text-label-pill transition-colors">Reserve Now</a>
+                    <a href="booking.html" class="text-on-surface-variant hover:text-navy-base font-label-pill text-label-pill transition-colors">Check Booking</a>
+                </nav>
+                <div class="flex items-center gap-space-sm">
+                    <a href="register.html" class="hidden sm:inline-flex items-center justify-center font-label-pill text-label-pill h-10 px-space-lg rounded-full bg-offwhite-base border border-offwhite-dark text-navy-base hover:border-ocean-base transition-all">Register</a>
+                    <a href="login.html" class="inline-flex items-center justify-center font-label-pill text-label-pill h-10 px-space-lg rounded-full bg-coral-base text-offwhite-light hover:bg-coral-dark transition-all shadow-[0_1px_8px_rgba(0,0,0,0.04)]">Login</a>
+                    <button type="button" onclick="toggleElement('mobile-guest-nav')" class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-navy-base hover:bg-surface-container-high"><span class="material-symbols-outlined text-[22px]">menu</span></button>
+                </div>
+            </div>
+            <div id="mobile-guest-nav" class="hidden lg:hidden mt-2 rounded-lg bg-offwhite-light/95 backdrop-blur-xl border border-offwhite-dark p-4 shadow-xl pointer-events-auto flex flex-col gap-2">
+                <a href="index.html" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Home</a>
+                <a href="rooms.html" class="px-4 py-2.5 rounded-full font-label-pill text-ocean-base hover:bg-surface-container-low">Explore Rooms</a>
+                <a href="reserve.html" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Reserve Now</a>
+                <a href="booking.html" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Check Booking</a>
+                <a href="login.html" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Login</a>
+                <a href="register.html" class="px-4 py-2.5 rounded-full font-label-pill text-coral-base hover:bg-surface-container-low">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 w-full pt-24 flex-1 max-w-7xl mx-auto px-margin-sm lg:px-margin">
+        <div class="py-8 flex flex-col gap-6">
+            <div class="pt-4 pb-2 flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+                <div class="flex flex-col gap-space-xs">
+                    <div class="flex items-center gap-space-sm">
+                        <span class="w-2 h-2 rounded-full bg-ocean-base"></span>
+                        <span class="font-label-eyebrow text-label-eyebrow text-ocean-base uppercase tracking-wider">CURATED PORTFOLIO</span>
+                    </div>
+                    <h2 class="font-headline-lg text-headline-lg text-navy-base tracking-tight">Available Rooms &amp; Residences</h2>
+                    <div class="flex items-center gap-2 mt-1 text-navy-base">
+                        <span class="material-symbols-outlined text-ocean-base text-[20px]">location_on</span>
+                        <span class="font-body-md text-body-md font-medium text-navy-light">
+                            Showing <strong id="rooms-count" class="text-navy-base">6</strong> bookable residences across 3 buildings
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search & Category Capsule Bar -->
+            <div class="p-3 rounded-3xl lg:rounded-full bg-offwhite-light/80 backdrop-blur-xl shadow-sm border border-offwhite-light flex flex-col lg:flex-row items-center justify-between gap-space-sm">
+                <div class="flex items-center flex-wrap gap-space-xs w-full lg:w-auto">
+                    <button type="button" data-cat-btn="all" class="px-space-lg py-2.5 rounded-full font-label-pill text-label-pill shadow-sm transition-all flex items-center gap-2 bg-ocean-base text-offwhite-light">
+                        <span class="material-symbols-outlined text-[16px]">apartment</span><span>All Rooms</span>
+                    </button>
+                    <button type="button" data-cat-btn="couple" class="px-space-lg py-2.5 rounded-full font-label-pill text-label-pill shadow-sm transition-all flex items-center gap-2 bg-offwhite-light/70 hover:bg-offwhite-light text-navy-base border border-offwhite-dark/60">
+                        <span class="material-symbols-outlined text-[16px]">bed</span><span>Solo &amp; Couple (1–2)</span>
+                    </button>
+                    <button type="button" data-cat-btn="family" class="px-space-lg py-2.5 rounded-full font-label-pill text-label-pill shadow-sm transition-all flex items-center gap-2 bg-offwhite-light/70 hover:bg-offwhite-light text-navy-base border border-offwhite-dark/60">
+                        <span class="material-symbols-outlined text-[16px]">villa</span><span>Family &amp; Suites (3+)</span>
+                    </button>
+                </div>
+
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full lg:w-auto justify-end">
+                    <div class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-offwhite-base border border-offwhite-dark w-full sm:w-52">
+                        <span class="material-symbols-outlined text-[16px] text-ocean-base">search</span>
+                        <input id="filter-search" type="text" placeholder="Search suite or city..." class="w-full bg-transparent font-body-sm text-navy-base placeholder:text-navy-light/60 focus:outline-none">
+                    </div>
+                    <select id="filter-building" class="h-10 px-4 rounded-full bg-offwhite-base border border-offwhite-dark font-label-pill text-navy-base focus:outline-none focus:border-ocean-base cursor-pointer">
+                        <option value="">All Buildings</option>
+                        <option value="1">Sapphire Tower</option>
+                        <option value="2">Azure Courtyard</option>
+                        <option value="3">Cobalt Skyline Suites</option>
+                    </select>
+                    <input type="date" value="2026-12-10" title="Check-In Date" class="h-10 px-3 rounded-full bg-offwhite-base border border-offwhite-dark font-data-mono text-xs text-navy-base focus:outline-none focus:border-ocean-base">
+                    <input type="date" value="2026-12-13" title="Check-Out Date" class="h-10 px-3 rounded-full bg-offwhite-base border border-offwhite-dark font-data-mono text-xs text-navy-base focus:outline-none focus:border-ocean-base">
+                    <button id="filter-reset" type="button" title="Reset Filters" class="h-10 px-3.5 rounded-full bg-surface-container hover:bg-surface-container-high text-navy-base font-label-pill transition-colors flex items-center gap-1">
+                        <span class="material-symbols-outlined text-[16px]">refresh</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Room Grid (Unavailable rooms are hidden completely — no Maintenance label) -->
+            <div id="rooms-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <article data-room-card data-building="2" data-capacity="2" data-search="courtyard garden room azure courtyard 105 marina promenade queen" class="group rounded-3xl bg-offwhite-light/75 backdrop-blur-xl shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden border border-offwhite-light glass-card-shadow">
+                    <div class="relative h-56 w-full p-3 pb-0">
+                        <div class="relative w-full h-full rounded-2xl overflow-hidden bg-surface-container">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Courtyard Garden Room" src="../public/images/home-page/slider/R.jpeg">
+                            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-base/85 backdrop-blur-md text-offwhite-light font-label-pill text-[12px]">Azure Courtyard</div>
+                            <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-ocean-base shadow-sm flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-offwhite-light"></span><span class="font-label-pill text-label-pill text-offwhite-light">Available</span></div>
+                            <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-offwhite-light/90 backdrop-blur-md shadow-sm flex items-center gap-1.5"><span class="font-body-sm text-navy-light">From</span><span class="font-headline-sm text-navy-base font-bold tabular-nums">$82</span><span class="font-body-sm text-navy-light">/ night</span></div>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2"><h3 class="font-headline-sm text-navy-base font-bold">Courtyard Garden Room</h3><span class="px-2.5 py-1 rounded-full bg-offwhite-base text-navy-base font-data-mono text-[11px] font-bold shrink-0">#105</span></div>
+                            <p class="font-body-sm text-navy-light mt-0.5">Azure Courtyard · Floor 1 · 28 m²</p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2.5 py-1 rounded-full bg-offwhite-base text-navy-base font-label-pill text-label-pill">Up to 2 Guests</span>
+                                <span class="px-2.5 py-1 rounded-full bg-ocean-base/10 text-ocean-base font-label-pill text-label-pill">1 Queen Bed</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant mt-3 line-clamp-2">Serene courtyard-facing room designed for calm sleep and effortless remote productivity.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mt-5 pt-4 bg-surface-container/30 -mx-5 -mb-5 p-5">
+                            <button type="button" onclick="showModal('quick-view-modal')" class="w-full h-11 rounded-full bg-offwhite-light/90 hover:bg-offwhite-light text-navy-base font-label-pill text-label-pill shadow-sm transition-all flex items-center justify-center gap-1.5 border border-offwhite-dark/60"><span class="material-symbols-outlined text-[18px]">visibility</span>Quick View</button>
+                            <a href="reserve.html?room=105" class="w-full h-11 rounded-full font-label-pill text-label-pill font-bold shadow-sm transition-all flex items-center justify-center gap-1.5 bg-coral-base hover:bg-coral-dark text-offwhite-light"><span>Reserve</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article data-room-card data-building="1" data-capacity="2" data-search="sapphire studio loft sapphire tower 101 downtown queen" class="group rounded-3xl bg-offwhite-light/75 backdrop-blur-xl shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden border border-offwhite-light glass-card-shadow">
+                    <div class="relative h-56 w-full p-3 pb-0">
+                        <div class="relative w-full h-full rounded-2xl overflow-hidden bg-surface-container">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Sapphire Studio Loft" src="../public/images/home-page/dam-images-decor-2015-08-blue-bedrooms-blue-bedrooms-01.webp">
+                            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-base/85 backdrop-blur-md text-offwhite-light font-label-pill text-[12px]">Sapphire Tower</div>
+                            <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-ocean-base shadow-sm flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-offwhite-light"></span><span class="font-label-pill text-label-pill text-offwhite-light">Available</span></div>
+                            <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-offwhite-light/90 backdrop-blur-md shadow-sm flex items-center gap-1.5"><span class="font-body-sm text-navy-light">From</span><span class="font-headline-sm text-navy-base font-bold tabular-nums">$95</span><span class="font-body-sm text-navy-light">/ night</span></div>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2"><h3 class="font-headline-sm text-navy-base font-bold">Sapphire Studio Loft</h3><span class="px-2.5 py-1 rounded-full bg-offwhite-base text-navy-base font-data-mono text-[11px] font-bold shrink-0">#101</span></div>
+                            <p class="font-body-sm text-navy-light mt-0.5">Sapphire Tower · Floor 1 · 34 m²</p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2.5 py-1 rounded-full bg-offwhite-base text-navy-base font-label-pill text-label-pill">Up to 2 Guests</span>
+                                <span class="px-2.5 py-1 rounded-full bg-ocean-base/10 text-ocean-base font-label-pill text-label-pill">1 Queen Bed</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant mt-3 line-clamp-2">Sunlit studio with floor-to-ceiling windows, acoustic glazing, espresso bar, and dedicated desk.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mt-5 pt-4 bg-surface-container/30 -mx-5 -mb-5 p-5">
+                            <button type="button" onclick="showModal('quick-view-modal')" class="w-full h-11 rounded-full bg-offwhite-light/90 hover:bg-offwhite-light text-navy-base font-label-pill text-label-pill shadow-sm transition-all flex items-center justify-center gap-1.5 border border-offwhite-dark/60"><span class="material-symbols-outlined text-[18px]">visibility</span>Quick View</button>
+                            <a href="reserve.html?room=101" class="w-full h-11 rounded-full font-label-pill text-label-pill font-bold shadow-sm transition-all flex items-center justify-center gap-1.5 bg-coral-base hover:bg-coral-dark text-offwhite-light"><span>Reserve</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article data-room-card data-building="3" data-capacity="2" data-search="cobalt executive pod cobalt skyline suites 801 financial district king" class="group rounded-3xl bg-offwhite-light/75 backdrop-blur-xl shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden border border-offwhite-light glass-card-shadow">
+                    <div class="relative h-56 w-full p-3 pb-0">
+                        <div class="relative w-full h-full rounded-2xl overflow-hidden bg-surface-container">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Cobalt Executive Pod" src="../public/images/home-page/dam-images-decor-2015-08-blue-bedrooms-blue-bedrooms-01.webp">
+                            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-base/85 backdrop-blur-md text-offwhite-light font-label-pill text-[12px]">Cobalt Skyline Suites</div>
+                            <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-ocean-base shadow-sm flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-offwhite-light"></span><span class="font-label-pill text-label-pill text-offwhite-light">Available</span></div>
+                            <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-offwhite-light/90 backdrop-blur-md shadow-sm flex items-center gap-1.5"><span class="font-body-sm text-navy-light">From</span><span class="font-headline-sm text-navy-base font-bold tabular-nums">$125</span><span class="font-body-sm text-navy-light">/ night</span></div>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2"><h3 class="font-headline-sm text-navy-base font-bold">Cobalt Executive Pod</h3><span class="px-2.5 py-1 rounded-full bg-offwhite-base text-navy-base font-data-mono text-[11px] font-bold shrink-0">#801</span></div>
+                            <p class="font-body-sm text-navy-light mt-0.5">Cobalt Skyline Suites · Floor 8 · 40 m²</p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2.5 py-1 rounded-full bg-offwhite-base text-navy-base font-label-pill text-label-pill">Up to 2 Guests</span>
+                                <span class="px-2.5 py-1 rounded-full bg-ocean-base/10 text-ocean-base font-label-pill text-label-pill">1 King Bed</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant mt-3 line-clamp-2">High-floor minimalist suite with smart climate controls, blackout shades, and skyline desk.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mt-5 pt-4 bg-surface-container/30 -mx-5 -mb-5 p-5">
+                            <button type="button" onclick="showModal('quick-view-modal')" class="w-full h-11 rounded-full bg-offwhite-light/90 hover:bg-offwhite-light text-navy-base font-label-pill text-label-pill shadow-sm transition-all flex items-center justify-center gap-1.5 border border-offwhite-dark/60"><span class="material-symbols-outlined text-[18px]">visibility</span>Quick View</button>
+                            <a href="reserve.html?room=801" class="w-full h-11 rounded-full font-label-pill text-label-pill font-bold shadow-sm transition-all flex items-center justify-center gap-1.5 bg-coral-base hover:bg-coral-dark text-offwhite-light"><span>Reserve</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article data-room-card data-building="1" data-capacity="4" data-search="harbor corner suite sapphire tower 204 downtown king" class="group rounded-3xl bg-offwhite-light/75 backdrop-blur-xl shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden border border-offwhite-light glass-card-shadow">
+                    <div class="relative h-56 w-full p-3 pb-0">
+                        <div class="relative w-full h-full rounded-2xl overflow-hidden bg-surface-container">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Harbor Corner Suite" src="../public/images/home-page/slider/OIP.jpeg">
+                            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-base/85 backdrop-blur-md text-offwhite-light font-label-pill text-[12px]">Sapphire Tower</div>
+                            <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-coral-base shadow-sm flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-offwhite-light"></span><span class="font-label-pill text-label-pill text-offwhite-light">Full Booked</span></div>
+                            <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-offwhite-light/90 backdrop-blur-md shadow-sm flex items-center gap-1.5"><span class="font-body-sm text-navy-light">From</span><span class="font-headline-sm text-navy-base font-bold tabular-nums">$145</span><span class="font-body-sm text-navy-light">/ night</span></div>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2"><h3 class="font-headline-sm text-navy-base font-bold">Harbor Corner Suite</h3><span class="px-2.5 py-1 rounded-full bg-offwhite-base text-navy-base font-data-mono text-[11px] font-bold shrink-0">#204</span></div>
+                            <p class="font-body-sm text-navy-light mt-0.5">Sapphire Tower · Floor 2 · 58 m²</p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2.5 py-1 rounded-full bg-offwhite-base text-navy-base font-label-pill text-label-pill">Up to 4 Guests</span>
+                                <span class="px-2.5 py-1 rounded-full bg-ocean-base/10 text-ocean-base font-label-pill text-label-pill">1 King + Sofa Bed</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant mt-3 line-clamp-2">Panoramic marina views with soundproof acoustic glass, ultra-plush King mattress, and spa-grade bath.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mt-5 pt-4 bg-surface-container/30 -mx-5 -mb-5 p-5">
+                            <button type="button" onclick="showModal('quick-view-modal')" class="w-full h-11 rounded-full bg-offwhite-light/90 hover:bg-offwhite-light text-navy-base font-label-pill text-label-pill shadow-sm transition-all flex items-center justify-center gap-1.5 border border-offwhite-dark/60"><span class="material-symbols-outlined text-[18px]">visibility</span>Quick View</button>
+                            <button type="button" disabled class="w-full h-11 rounded-full font-label-pill text-label-pill font-bold shadow-sm flex items-center justify-center gap-1.5 bg-surface-container-high text-on-surface-variant/50 cursor-not-allowed"><span>Booked</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+                        </div>
+                    </div>
+                </article>
+
+                <article data-room-card data-building="2" data-capacity="5" data-search="azure deluxe suite azure courtyard 302 marina promenade queen" class="group rounded-3xl bg-offwhite-light/75 backdrop-blur-xl shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden border border-offwhite-light glass-card-shadow">
+                    <div class="relative h-56 w-full p-3 pb-0">
+                        <div class="relative w-full h-full rounded-2xl overflow-hidden bg-surface-container">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Azure Deluxe Suite" src="../public/images/home-page/hero-section.jpg">
+                            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-base/85 backdrop-blur-md text-offwhite-light font-label-pill text-[12px]">Azure Courtyard</div>
+                            <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-ocean-base shadow-sm flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-offwhite-light"></span><span class="font-label-pill text-label-pill text-offwhite-light">Available</span></div>
+                            <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-offwhite-light/90 backdrop-blur-md shadow-sm flex items-center gap-1.5"><span class="font-body-sm text-navy-light">From</span><span class="font-headline-sm text-navy-base font-bold tabular-nums">$180</span><span class="font-body-sm text-navy-light">/ night</span></div>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2"><h3 class="font-headline-sm text-navy-base font-bold">Azure Deluxe Suite</h3><span class="px-2.5 py-1 rounded-full bg-offwhite-base text-navy-base font-data-mono text-[11px] font-bold shrink-0">#302</span></div>
+                            <p class="font-body-sm text-navy-light mt-0.5">Azure Courtyard · Floor 3 · 64 m²</p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2.5 py-1 rounded-full bg-offwhite-base text-navy-base font-label-pill text-label-pill">Up to 5 Guests</span>
+                                <span class="px-2.5 py-1 rounded-full bg-ocean-base/10 text-ocean-base font-label-pill text-label-pill">2 Queen Beds</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant mt-3 line-clamp-2">Full two-bedroom courtyard apartment with dining nook, private veranda, and abundant daylight.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mt-5 pt-4 bg-surface-container/30 -mx-5 -mb-5 p-5">
+                            <button type="button" onclick="showModal('quick-view-modal')" class="w-full h-11 rounded-full bg-offwhite-light/90 hover:bg-offwhite-light text-navy-base font-label-pill text-label-pill shadow-sm transition-all flex items-center justify-center gap-1.5 border border-offwhite-dark/60"><span class="material-symbols-outlined text-[18px]">visibility</span>Quick View</button>
+                            <a href="reserve.html?room=302" class="w-full h-11 rounded-full font-label-pill text-label-pill font-bold shadow-sm transition-all flex items-center justify-center gap-1.5 bg-coral-base hover:bg-coral-dark text-offwhite-light"><span>Reserve</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+                        </div>
+                    </div>
+                </article>
+
+                <article data-room-card data-building="3" data-capacity="6" data-search="executive panoramic suite cobalt skyline suites 1102 financial district king" class="group rounded-3xl bg-offwhite-light/75 backdrop-blur-xl shadow-sm hover:shadow-md transition-all flex flex-col overflow-hidden border border-offwhite-light glass-card-shadow">
+                    <div class="relative h-56 w-full p-3 pb-0">
+                        <div class="relative w-full h-full rounded-2xl overflow-hidden bg-surface-container">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt="Executive Panoramic Suite" src="../public/images/home-page/slider/OIP.jpeg">
+                            <div class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-base/85 backdrop-blur-md text-offwhite-light font-label-pill text-[12px]">Cobalt Skyline Suites</div>
+                            <div class="absolute top-3 right-3 px-3 py-1 rounded-full bg-ocean-base shadow-sm flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-offwhite-light"></span><span class="font-label-pill text-label-pill text-offwhite-light">Available</span></div>
+                            <div class="absolute bottom-3 left-3 px-3 py-1.5 rounded-full bg-offwhite-light/90 backdrop-blur-md shadow-sm flex items-center gap-1.5"><span class="font-body-sm text-navy-light">From</span><span class="font-headline-sm text-navy-base font-bold tabular-nums">$210</span><span class="font-body-sm text-navy-light">/ night</span></div>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-start justify-between gap-2"><h3 class="font-headline-sm text-navy-base font-bold">Executive Panoramic Suite</h3><span class="px-2.5 py-1 rounded-full bg-offwhite-base text-navy-base font-data-mono text-[11px] font-bold shrink-0">#1102</span></div>
+                            <p class="font-body-sm text-navy-light mt-0.5">Cobalt Skyline Suites · Floor 11 · 110 m²</p>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <span class="px-2.5 py-1 rounded-full bg-offwhite-base text-navy-base font-label-pill text-label-pill">Up to 6 Guests</span>
+                                <span class="px-2.5 py-1 rounded-full bg-ocean-base/10 text-ocean-base font-label-pill text-label-pill">2 King Beds + Lounge</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant mt-3 line-clamp-2">Flagship penthouse suite with dual-facing corner balconies, separate living &amp; dining lounge, and skyline views.</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 mt-5 pt-4 bg-surface-container/30 -mx-5 -mb-5 p-5">
+                            <button type="button" onclick="showModal('quick-view-modal')" class="w-full h-11 rounded-full bg-offwhite-light/90 hover:bg-offwhite-light text-navy-base font-label-pill text-label-pill shadow-sm transition-all flex items-center justify-center gap-1.5 border border-offwhite-dark/60"><span class="material-symbols-outlined text-[18px]">visibility</span>Quick View</button>
+                            <a href="reserve.html?room=1102" class="w-full h-11 rounded-full font-label-pill text-label-pill font-bold shadow-sm transition-all flex items-center justify-center gap-1.5 bg-coral-base hover:bg-coral-dark text-offwhite-light"><span>Reserve</span><span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Empty Filter State -->
+            <div id="rooms-empty" class="hidden mt-2 rounded-3xl bg-offwhite-light/80 backdrop-blur-xl shadow-sm p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-space-lg border border-offwhite-light">
+                <div class="flex items-center gap-space-lg">
+                    <div class="w-16 h-16 rounded-full bg-offwhite-base flex items-center justify-center text-ocean-base shrink-0">
+                        <span class="material-symbols-outlined text-[32px]">filter_alt_off</span>
+                    </div>
+                    <div class="flex flex-col gap-space-xs">
+                        <h4 class="font-headline-md text-navy-base font-bold">No rooms match your current filters</h4>
+                        <p class="font-body-md text-on-surface-variant max-w-xl">Try adjusting your date range, guest capacity, or building filter to explore our full accommodation catalog.</p>
+                    </div>
+                </div>
+                <button id="empty-reset" class="w-full md:w-auto h-12 px-space-xl rounded-full bg-coral-base hover:bg-coral-dark text-offwhite-light font-label-pill text-label-pill shadow-sm transition-all flex items-center justify-center gap-2" type="button">
+                    <span class="material-symbols-outlined text-[18px]">refresh</span><span>Show All Rooms</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- SCREEN 3: QUICK VIEW MODAL -->
+    <div id="quick-view-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 bg-navy-dark/60 backdrop-blur-md overflow-y-auto" onclick="if (event.target === this) hideModal('quick-view-modal')">
+        <div class="relative w-full max-w-4xl max-h-[90vh] rounded-lg bg-offwhite-light/95 backdrop-blur-xl flex flex-col overflow-hidden my-auto border border-offwhite-light glass-modal-shadow">
+            <div class="relative w-full h-[220px] md:h-[260px] bg-navy-dark overflow-hidden flex-shrink-0">
+                <img class="w-full h-full object-cover" alt="Harbor Corner Suite" src="../public/images/home-page/slider/OIP.jpeg">
+                <button aria-label="Close modal" onclick="hideModal('quick-view-modal')" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-offwhite-light/90 hover:bg-offwhite-base text-navy-base flex items-center justify-center shadow-md cursor-pointer" type="button">
+                    <span class="material-symbols-outlined text-[20px]">close</span>
+                </button>
+                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-space-sm pointer-events-none">
+                    <div class="pointer-events-auto inline-flex items-center gap-1.5 px-space-md py-1.5 rounded-full bg-offwhite-light/90 text-navy-base font-label-pill text-label-pill shadow-sm">
+                        <span class="material-symbols-outlined text-[16px] text-ocean-base">location_on</span>
+                        <span>Sapphire Tower · Downtown District</span>
+                    </div>
+                    <div class="pointer-events-auto inline-flex items-center gap-1.5 px-space-md py-1.5 rounded-full bg-ocean-base text-offwhite-light font-data-mono text-xs font-bold shadow-sm">
+                        <span>Room #204</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 md:p-7 flex flex-col overflow-y-auto gap-space-md">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-space-md">
+                    <div class="flex flex-col gap-1">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 rounded-full bg-ocean-base/10 text-ocean-base flex items-center gap-1 font-semibold text-xs"><span class="material-symbols-outlined text-[14px]">verified</span><span>Verified Property</span></span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-offwhite-base text-navy-base font-data-mono text-xs">BLD-101</span>
+                        </div>
+                        <h2 class="font-headline-md text-headline-md text-navy-base tracking-tight mt-1">Harbor Corner Suite</h2>
+                        <p class="font-body-sm text-body-sm text-navy-light">Sapphire Tower · Floor 2 · 1 King + Sofa Bed · 58 m²</p>
+                    </div>
+                    <div class="text-left sm:text-right">
+                        <div class="font-headline-md text-headline-md font-bold text-ocean-base tabular-nums">$145.00</div>
+                        <span class="font-body-sm text-body-sm text-navy-light">per night</span>
+                    </div>
+                </div>
+
+                <p class="font-body-md text-body-md text-navy-base leading-relaxed">
+                    The Harbor Corner Suite features panoramic marina views with floor-to-ceiling soundproof acoustic glass, ultra-plush King mattress, and spa-grade bath.
+                </p>
+
+                <div class="rounded-DEFAULT bg-offwhite-base p-space-md flex flex-col gap-space-xs">
+                    <span class="font-label-eyebrow text-label-eyebrow text-ocean-base uppercase tracking-wider">Suite Highlights &amp; Capacity</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm mt-1">
+                        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-ocean-base">group</span><span class="font-body-sm text-navy-base">Up to 4 Guests</span></div>
+                        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-ocean-base">bed</span><span class="font-body-sm text-navy-base">1 King + Sofa Bed</span></div>
+                        <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-ocean-base">key</span><span class="font-body-sm text-navy-base">Direct PMS Confirmation</span></div>
+                    </div>
+                </div>
+
+                <div class="w-full h-px bg-offwhite-dark"></div>
+                <div class="flex items-center justify-end gap-space-sm">
+                    <button type="button" onclick="hideModal('quick-view-modal')" class="h-10 px-6 rounded-full bg-offwhite-base hover:bg-offwhite-dark text-navy-base font-label-pill text-label-pill transition-colors">Close</button>
+                    <a href="reserve.html?room=204" class="inline-flex items-center justify-center gap-2 h-10 px-6 rounded-full bg-coral-base hover:bg-coral-dark text-offwhite-light font-label-pill text-label-pill font-bold shadow-md transition-all">
+                        <span>Select Room</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="relative z-10 w-full mt-margin-lg bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-t border-offwhite-dark/60">
+        <div class="max-w-7xl mx-auto px-margin-sm lg:px-margin py-margin-lg flex flex-col md:flex-row items-center justify-between gap-space-md">
+            <div class="flex items-center gap-space-md"><img alt="Blue Rent Logo" class="h-7 w-7 rounded-full object-contain bg-offwhite-base p-0.5" src="../public/images/logos/blue-rent.png"><span class="font-headline-sm text-navy-base">Blue Rent</span></div>
+            <div class="flex items-center gap-space-lg font-body-sm text-on-surface-variant">
+                <a class="hover:text-navy-base" href="rooms.html">Explore Rooms</a><a class="hover:text-navy-base" href="reserve.html">Reserve</a><a class="hover:text-navy-base" href="booking.html">Check Booking</a><a class="hover:text-coral-base font-semibold" href="admin-dashboard.html">Admin PMS</a>
+            </div>
+            <div class="font-data-mono text-data-mono text-on-surface-variant">© 2026 Blue Rent Living. All rights reserved.</div>
+        </div>
+    </footer>
+</body>
+</html>

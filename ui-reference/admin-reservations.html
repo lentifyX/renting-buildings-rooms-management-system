@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations Management — Blue Rent PMS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <link rel="stylesheet" href="assets/app.css">
+    <script src="assets/prototype.js" defer></script>
+</head>
+<body class="bg-offwhite-base font-body-md text-on-surface antialiased overflow-x-hidden">
+    <aside id="admin-sidebar" class="fixed left-0 top-0 h-screen w-[260px] bg-offwhite-light/90 backdrop-blur-xl border-r border-offwhite-dark z-50 flex flex-col justify-between p-space-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] -translate-x-full lg:translate-x-0 transition-transform duration-200">
+        <div class="flex flex-col gap-space-md w-full">
+            <div class="flex items-center justify-between px-space-xs pb-space-sm border-b border-offwhite-dark">
+                <a href="admin-dashboard.html" class="flex items-center gap-space-sm">
+                    <div class="w-9 h-9 rounded-full bg-ocean-base flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">domain</span></div>
+                    <div><div class="font-headline-sm text-body-sm text-navy-base font-bold tracking-tight">Blue Rent PMS</div><div class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-ocean-base"></span><span class="font-label-eyebrow text-[10px] text-navy-light uppercase">Online</span></div></div>
+                </a>
+                <button type="button" onclick="document.getElementById('admin-sidebar').classList.add('-translate-x-full')" class="lg:hidden w-8 h-8 rounded-full bg-offwhite-base flex items-center justify-center text-navy-base"><span class="material-symbols-outlined text-[18px]">close</span></button>
+            </div>
+            <nav class="flex flex-col gap-space-xs">
+                <a href="admin-dashboard.html" class="flex items-center gap-2.5 px-3 py-2 rounded-full font-label-pill text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">space_dashboard</span><span>Dashboard</span></a>
+                <div class="pt-2 pb-1 px-3 font-label-eyebrow text-navy-light tracking-wider uppercase opacity-75">Operations</div>
+                <a href="admin-reservations.html" class="flex items-center justify-between gap-2.5 px-3 py-2 rounded-full font-label-pill bg-ocean-base text-on-primary font-bold shadow-sm"><span class="flex items-center gap-2.5"><span class="material-symbols-outlined text-[18px]">calendar_month</span><span>Reservations</span></span><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-offwhite-light text-ocean-base">1</span></a>
+                <div class="pt-2 pb-1 px-3 font-label-eyebrow text-navy-light tracking-wider uppercase opacity-75">Property Catalog</div>
+                <a href="admin-buildings.html" class="flex items-center gap-2.5 px-3 py-2 rounded-full font-label-pill text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined text-[18px]">apartment</span><span>Buildings</span></a>
+                <a href="admin-rooms.html" class="flex items-center gap-2.5 px-3 py-2 rounded-full font-label-pill text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined text-[18px]">bed</span><span>Rooms</span></a>
+                <div class="pt-2 pb-1 px-3 font-label-eyebrow text-navy-light tracking-wider uppercase opacity-75">Access &amp; Settings</div>
+                <a href="admin-users.html" class="flex items-center gap-2.5 px-3 py-2 rounded-full font-label-pill text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined text-[18px]">group</span><span>Users &amp; Roles</span></a>
+                <a href="admin-settings.html" class="flex items-center gap-2.5 px-3 py-2 rounded-full font-label-pill text-on-surface-variant hover:bg-surface-container-high"><span class="material-symbols-outlined text-[18px]">settings</span><span>Settings</span></a>
+            </nav>
+        </div>
+        <div class="pt-space-sm border-t border-offwhite-dark">
+            <div class="flex items-center justify-between p-2 rounded-full bg-offwhite-base border border-offwhite-dark">
+                <div class="flex items-center gap-2.5 min-w-0"><div class="w-8 h-8 rounded-full bg-ocean-base flex items-center justify-center text-on-primary font-bold text-body-sm shrink-0">AB</div><div class="flex flex-col min-w-0"><span class="font-label-pill text-body-sm text-navy-base font-bold truncate">Admin Blue Rent</span><span class="font-label-eyebrow text-[10px] text-navy-light uppercase">Admin</span></div></div>
+                <a href="login.html" title="Sign Out" class="w-8 h-8 rounded-full hover:bg-coral-base hover:text-offwhite-light text-navy-light flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">logout</span></a>
+            </div>
+        </div>
+    </aside>
+
+    <div class="lg:pl-[260px]">
+        <header class="fixed top-0 left-0 lg:left-[260px] right-0 h-16 bg-offwhite-light/85 backdrop-blur-xl border-b border-offwhite-dark z-40 flex items-center justify-between px-space-md lg:px-space-lg">
+            <button type="button" onclick="document.getElementById('admin-sidebar').classList.toggle('-translate-x-full')" class="lg:hidden w-9 h-9 rounded-full bg-offwhite-base border border-offwhite-dark flex items-center justify-center text-navy-base"><span class="material-symbols-outlined text-[20px]">menu</span></button>
+            <div></div>
+            <div class="flex items-center gap-space-md"><a class="px-3.5 py-1.5 rounded-full border border-offwhite-dark bg-offwhite-light text-navy-base font-label-pill text-body-sm hover:border-ocean-base" href="index.html">View Guest Portal ↗</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold text-xs">AB</div></div>
+        </header>
+
+        <main class="pt-24 px-space-md lg:px-space-xl pb-16">
+            <div class="flex flex-col gap-space-lg pb-12">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+                    <div class="flex flex-col gap-1.5">
+                        <div class="flex items-center gap-2"><span class="font-label-eyebrow text-navy-light uppercase">OPERATIONS</span><span class="text-xs text-navy-light/40">/</span><span class="font-label-eyebrow text-ocean-base uppercase font-bold">RESERVATIONS</span></div>
+                        <h1 class="font-headline-lg text-navy-base font-bold tracking-tight">Reservations Management</h1>
+                        <p class="font-body-md text-navy-light max-w-2xl">Overview of guest bookings, room allocations, lifecycle statuses, and real-time overlap validation.</p>
+                    </div>
+                    <button type="button" onclick="showModal('res-create-modal')" class="flex items-center gap-2 px-5 py-2.5 rounded-full bg-coral-base text-offwhite-light font-label-pill font-bold coral-cta-shadow hover:bg-coral-dark">
+                        <span class="material-symbols-outlined text-[18px]">add</span><span>New Reservation</span>
+                    </button>
+                </div>
+
+                <div id="res-toast" class="hidden rounded-full bg-navy-dark text-on-primary px-5 py-3 flex items-center justify-between shadow-lg">
+                    <span id="res-toast-msg" class="font-body-sm"></span>
+                    <button type="button" onclick="hideModal('res-toast')" class="text-xs font-bold">✕</button>
+                </div>
+
+                <div class="w-full p-2.5 rounded-3xl lg:rounded-full bg-offwhite-light/85 backdrop-blur-xl border border-offwhite-light glass-card-shadow flex flex-col lg:flex-row items-center justify-between gap-space-sm">
+                    <div class="flex items-center gap-2 px-4 py-2 w-full lg:w-96 rounded-full bg-offwhite-base border border-offwhite-dark/60">
+                        <span class="material-symbols-outlined text-navy-light text-[18px]">search</span>
+                        <input id="res-search" oninput="filterAdminRes()" class="w-full bg-transparent text-navy-base font-body-sm focus:outline-none" placeholder="Search guest name, room, or 5-char code..." type="text">
+                    </div>
+                    <div class="flex items-center gap-2 overflow-x-auto w-full lg:w-auto px-1 py-1" id="res-status-tabs">
+                        <button type="button" onclick="setResStatus('', this)" class="px-3.5 py-1.5 rounded-full font-label-pill text-body-sm bg-ocean-base text-offwhite-light font-bold shadow-sm">All Statuses</button>
+                        <button type="button" onclick="setResStatus('Pending', this)" class="px-3.5 py-1.5 rounded-full font-label-pill text-body-sm bg-offwhite-base text-navy-base border border-offwhite-dark">Pending (1)</button>
+                        <button type="button" onclick="setResStatus('Confirmed', this)" class="px-3.5 py-1.5 rounded-full font-label-pill text-body-sm bg-offwhite-base text-navy-base border border-offwhite-dark">Confirmed (1)</button>
+                        <button type="button" onclick="setResStatus('Checked In', this)" class="px-3.5 py-1.5 rounded-full font-label-pill text-body-sm bg-offwhite-base text-navy-base border border-offwhite-dark">Checked In (1)</button>
+                        <button type="button" onclick="setResStatus('Completed', this)" class="px-3.5 py-1.5 rounded-full font-label-pill text-body-sm bg-offwhite-base text-navy-base border border-offwhite-dark">Completed (1)</button>
+                    </div>
+                </div>
+
+                <div class="w-full rounded-3xl bg-offwhite-light/80 backdrop-blur-xl border border-offwhite-light glass-card-shadow p-space-md lg:p-space-lg flex flex-col">
+                    <div class="flex items-center justify-between pb-space-md border-b border-offwhite-dark/80 mb-space-sm">
+                        <div class="flex items-center gap-3"><div class="w-8 h-8 rounded-full bg-ocean-base flex items-center justify-center text-offwhite-light"><span class="material-symbols-outlined text-[18px]">calendar_month</span></div><div><h2 class="font-headline-sm text-navy-base font-bold">Bookings Directory</h2><span class="font-body-sm text-navy-light">Click Details on any row to expand allocation &amp; status editor</span></div></div>
+                        <span class="px-3 py-1 rounded-full bg-ocean-base/10 text-ocean-base font-label-pill text-xs font-bold">4 Reservations</span>
+                    </div>
+
+                    <div class="overflow-x-auto w-full">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-offwhite-dark/60 text-navy-light font-label-eyebrow text-label-eyebrow uppercase">
+                                    <th class="py-3 px-3 font-bold">Booking Code</th><th class="py-3 px-3 font-bold">Guest</th><th class="py-3 px-3 font-bold">Room &amp; Building</th><th class="py-3 px-3 font-bold">Check-in</th><th class="py-3 px-3 font-bold">Check-out</th><th class="py-3 px-3 font-bold">Total</th><th class="py-3 px-3 font-bold">Status</th><th class="py-3 px-3 font-bold text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-offwhite-dark/40 font-body-sm">
+                                <tr data-res-row data-status="Confirmed" data-q="a7k9m demo account 204 sapphire tower" class="hover:bg-offwhite-base/70">
+                                    <td class="py-3.5 px-3"><span class="px-2.5 py-1 rounded-full font-data-mono text-xs font-bold bg-ocean-base/10 text-ocean-base">A7K9M</span></td>
+                                    <td class="py-3.5 px-3"><div class="font-bold text-navy-base">Demo Account</div><div class="text-xs text-navy-light">member@example.com</div></td>
+                                    <td class="py-3.5 px-3"><div class="font-bold text-navy-base">Room #204</div><div class="text-xs text-navy-light">Sapphire Tower</div></td>
+                                    <td class="py-3.5 px-3 tabular-nums">Dec 04, 2026</td><td class="py-3.5 px-3 tabular-nums">Dec 07, 2026</td>
+                                    <td class="py-3.5 px-3 font-bold tabular-nums">$435.00<div class="text-[10px] text-navy-light font-normal">3 nights</div></td>
+                                    <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-pill text-[11px] font-bold bg-ocean-base text-offwhite-light">Confirmed</span></td>
+                                    <td class="py-3.5 px-3 text-right whitespace-nowrap">
+                                        <button type="button" onclick="showToast('res-toast', 'res-toast-msg', 'Reservation A7K9M marked as Checked In.')" class="px-2.5 py-1 rounded-full bg-ocean-base text-offwhite-light font-label-pill text-[11px]">Check In</button>
+                                        <button type="button" onclick="toggleElement('acc-a7k9m')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-offwhite-dark bg-offwhite-light text-navy-base font-label-pill text-xs font-bold">Details ▾</button>
+                                    </td>
+                                </tr>
+                                <tr id="acc-a7k9m" class="hidden bg-offwhite-base/70">
+                                    <td colspan="8" class="p-3">
+                                        <div class="w-full bg-offwhite-light/95 rounded-2xl border border-offwhite-dark glass-card-shadow p-space-lg flex flex-col gap-4">
+                                            <h3 class="font-headline-sm text-navy-base font-bold">Reservation Details &amp; Allocation — A7K9M</h3>
+                                            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                                                <div><label class="font-label-eyebrow text-navy-light uppercase">Status</label><select class="w-full px-3 py-2 rounded-xl bg-offwhite-base border border-offwhite-dark text-xs font-bold"><option>Pending</option><option selected>Confirmed</option><option>Checked In</option><option>Completed</option><option>Cancelled</option></select></div>
+                                                <div><label class="font-label-eyebrow text-navy-light uppercase">Assigned Room</label><select class="w-full px-3 py-2 rounded-xl bg-offwhite-base border border-offwhite-dark text-xs"><option selected>Sapphire Tower — #204 ($145/nt)</option><option>Sapphire Tower — #101 ($95/nt)</option></select></div>
+                                                <div><label class="font-label-eyebrow text-navy-light uppercase">Check-In</label><input type="date" value="2026-12-04" class="w-full px-3 py-2 rounded-xl bg-offwhite-base border border-offwhite-dark font-data-mono text-xs"></div>
+                                                <div><label class="font-label-eyebrow text-navy-light uppercase">Check-Out</label><input type="date" value="2026-12-07" class="w-full px-3 py-2 rounded-xl bg-offwhite-base border border-offwhite-dark font-data-mono text-xs"></div>
+                                            </div>
+                                            <div class="flex justify-end gap-2"><button type="button" onclick="toggleElement('acc-a7k9m')" class="px-4 py-2 rounded-full border border-offwhite-dark text-xs font-bold">Close</button><button type="button" onclick="showToast('res-toast', 'res-toast-msg', 'Reservation A7K9M updated.'); toggleElement('acc-a7k9m')" class="px-5 py-2 rounded-full bg-coral-base text-offwhite-light text-xs font-bold">Save Changes</button></div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr data-res-row data-status="Pending" data-q="k4p2x demo account 105 azure courtyard" class="hover:bg-offwhite-base/70">
+                                    <td class="py-3.5 px-3"><span class="px-2.5 py-1 rounded-full font-data-mono text-xs font-bold bg-ocean-base/10 text-ocean-base">K4P2X</span></td>
+                                    <td class="py-3.5 px-3"><div class="font-bold text-navy-base">Demo Account</div><div class="text-xs text-navy-light">member@example.com</div></td>
+                                    <td class="py-3.5 px-3"><div class="font-bold text-navy-base">Room #105</div><div class="text-xs text-navy-light">Azure Courtyard</div></td>
+                                    <td class="py-3.5 px-3 tabular-nums">Dec 06, 2026</td><td class="py-3.5 px-3 tabular-nums">Dec 08, 2026</td>
+                                    <td class="py-3.5 px-3 font-bold tabular-nums">$164.00<div class="text-[10px] text-navy-light font-normal">2 nights</div></td>
+                                    <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-pill text-[11px] font-bold bg-coral-light text-offwhite-light">Pending</span></td>
+                                    <td class="py-3.5 px-3 text-right whitespace-nowrap">
+                                        <button type="button" onclick="showToast('res-toast', 'res-toast-msg', 'Reservation K4P2X marked as Confirmed.')" class="px-2.5 py-1 rounded-full bg-ocean-light text-offwhite-light font-label-pill text-[11px]">Confirm</button>
+                                        <button type="button" onclick="showToast('res-toast', 'res-toast-msg', 'Showing allocation preview for K4P2X.')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-offwhite-dark bg-offwhite-light text-navy-base font-label-pill text-xs font-bold">Details ▾</button>
+                                    </td>
+                                </tr>
+
+                                <tr data-res-row data-status="Checked In" data-q="r9t3w marcus vance 101 sapphire tower" class="hover:bg-offwhite-base/70">
+                                    <td class="py-3.5 px-3"><span class="px-2.5 py-1 rounded-full font-data-mono text-xs font-bold bg-ocean-base/10 text-ocean-base">R9T3W</span></td>
+                                    <td class="py-3.5 px-3"><div class="font-bold text-navy-base">Marcus Vance</div><div class="text-xs text-navy-light">m.vance@solaris.io</div></td>
+                                    <td class="py-3.5 px-3"><div class="font-bold text-navy-base">Room #101</div><div class="text-xs text-navy-light">Sapphire Tower</div></td>
+                                    <td class="py-3.5 px-3 tabular-nums">Dec 03, 2026</td><td class="py-3.5 px-3 tabular-nums">Dec 06, 2026</td>
+                                    <td class="py-3.5 px-3 font-bold tabular-nums">$285.00<div class="text-[10px] text-navy-light font-normal">3 nights</div></td>
+                                    <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-pill text-[11px] font-bold bg-ocean-light text-offwhite-light">Checked In</span></td>
+                                    <td class="py-3.5 px-3 text-right whitespace-nowrap"><span class="text-xs text-navy-light font-label-pill px-2">Active</span></td>
+                                </tr>
+
+                                <tr data-res-row data-status="Completed" data-q="m8n5q liam o'connor 801 cobalt skyline" class="hover:bg-offwhite-base/70">
+                                    <td class="py-3.5 px-3"><span class="px-2.5 py-1 rounded-full font-data-mono text-xs font-bold bg-ocean-base/10 text-ocean-base">M8N5Q</span></td>
+                                    <td class="py-3.5 px-3"><div class="font-bold text-navy-base">Liam O'Connor</div><div class="text-xs text-navy-light">liam.oc@example.com</div></td>
+                                    <td class="py-3.5 px-3"><div class="font-bold text-navy-base">Room #801</div><div class="text-xs text-navy-light">Cobalt Skyline Suites</div></td>
+                                    <td class="py-3.5 px-3 tabular-nums">Nov 28, 2026</td><td class="py-3.5 px-3 tabular-nums">Dec 01, 2026</td>
+                                    <td class="py-3.5 px-3 font-bold tabular-nums">$375.00<div class="text-[10px] text-navy-light font-normal">3 nights</div></td>
+                                    <td class="py-3.5 px-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full font-label-pill text-[11px] font-bold bg-navy-base text-offwhite-light">Completed</span></td>
+                                    <td class="py-3.5 px-3 text-right whitespace-nowrap"><span class="text-xs text-navy-light font-label-pill px-2">Closed</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- New Reservation Modal -->
+    <div id="res-create-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-navy-dark/55 backdrop-blur-md" onclick="if (event.target === this) hideModal('res-create-modal')">
+        <div class="w-full max-w-2xl rounded-[24px] bg-offwhite-light border border-offwhite-light glass-modal-shadow p-7 flex flex-col gap-5">
+            <div class="flex items-center justify-between pb-3 border-b border-offwhite-dark">
+                <h2 class="font-headline-md text-navy-base font-bold">New Front-Desk Reservation</h2>
+                <button type="button" onclick="hideModal('res-create-modal')" class="w-9 h-9 rounded-full bg-surface-container-low text-navy-base flex items-center justify-center"><span class="material-symbols-outlined text-[18px]">close</span></button>
+            </div>
+            <form onsubmit="event.preventDefault(); hideModal('res-create-modal'); showToast('res-toast', 'res-toast-msg', 'New reservation created with 5-char booking code.');" class="flex flex-col gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div><label class="font-label-pill text-xs text-navy-base">Guest Name *</label><input type="text" required placeholder="Guest Name" class="w-full px-4 py-2.5 rounded-xl bg-offwhite-base border border-offwhite-dark text-sm"></div>
+                    <div><label class="font-label-pill text-xs text-navy-base">Guest Email *</label><input type="email" required placeholder="guest@example.com" class="w-full px-4 py-2.5 rounded-xl bg-offwhite-base border border-offwhite-dark text-sm"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div><label class="font-label-pill text-xs text-navy-base">Room *</label><select class="w-full px-3 py-2.5 rounded-xl bg-offwhite-base border border-offwhite-dark text-sm"><option>Sapphire Tower — #101</option><option>Azure Courtyard — #302</option></select></div>
+                    <div><label class="font-label-pill text-xs text-navy-base">Check-In</label><input type="date" value="2026-12-15" class="w-full px-3 py-2.5 rounded-xl bg-offwhite-base border border-offwhite-dark font-data-mono text-xs"></div>
+                    <div><label class="font-label-pill text-xs text-navy-base">Check-Out</label><input type="date" value="2026-12-18" class="w-full px-3 py-2.5 rounded-xl bg-offwhite-base border border-offwhite-dark font-data-mono text-xs"></div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="hideModal('res-create-modal')" class="px-5 py-2.5 rounded-full border border-offwhite-dark text-xs font-bold">Cancel</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-full bg-coral-base text-offwhite-light text-xs font-bold coral-cta-shadow">Create Reservation</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+      let currentStatus = '';
+      function setResStatus(st, btn) {
+        currentStatus = st;
+        document.querySelectorAll('#res-status-tabs button').forEach((b) => {
+          b.className = b === btn
+            ? 'px-3.5 py-1.5 rounded-full font-label-pill text-body-sm bg-ocean-base text-offwhite-light font-bold shadow-sm'
+            : 'px-3.5 py-1.5 rounded-full font-label-pill text-body-sm bg-offwhite-base text-navy-base border border-offwhite-dark';
+        });
+        filterAdminRes();
+      }
+      function filterAdminRes() {
+        const q = (document.getElementById('res-search')?.value || '').toLowerCase();
+        document.querySelectorAll('[data-res-row]').forEach((tr) => {
+          const stOk = !currentStatus || tr.getAttribute('data-status') === currentStatus;
+          const qOk = !q || (tr.getAttribute('data-q') || '').includes(q);
+          tr.classList.toggle('hidden', !(stOk && qOk));
+        });
+      }
+    </script>
+</body>
+</html>
