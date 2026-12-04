@@ -141,7 +141,7 @@ renting-buildings-rooms-management-system/
 └── vite.config.js
 ```
 
-> **Catatan Arsitektur Lanjutan:** Folder `app/Livewire/`, `app/Services/`, dan `app/Policies/` ditambahkan bertahap saat tim mengerjakan Issue `#2` s/d `#11` sesuai [docs/ISSUES.md](docs/ISSUES.md).
+> **Catatan Arsitektur Lanjutan:** Folder `app/Livewire/`, `app/Services/`, dan `app/Policies/` ditambahkan bertahap saat tim mengerjakan Issue `#1` s/d `#12` sesuai [docs/ISSUES.md](docs/ISSUES.md).
 
 ---
 
