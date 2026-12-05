@@ -2,9 +2,12 @@
 
 use App\Http\Controllers\Api\Admin\AdminBuildingController;
 use App\Http\Controllers\Api\Admin\AdminRoomController;
+use App\Http\Controllers\Api\Admin\AdminSettingController;
+use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\Auth\AuthApiController;
 use App\Http\Controllers\Api\Public\PublicBuildingController;
 use App\Http\Controllers\Api\Public\PublicRoomController;
+use App\Http\Controllers\Api\Public\PublicSettingController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -23,6 +26,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 // Public API
+Route::get('/settings/public', [PublicSettingController::class, 'index']);
 Route::get('/buildings', [PublicBuildingController::class, 'index']);
 Route::get('/rooms', [PublicRoomController::class, 'index']);
 Route::get('/rooms/{id}', [PublicRoomController::class, 'show']);
@@ -40,6 +44,15 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function ()
     Route::get('/rooms/{room}', [AdminRoomController::class, 'show']);
     Route::put('/rooms/{room}', [AdminRoomController::class, 'update']);
     Route::delete('/rooms/{room}', [AdminRoomController::class, 'destroy']);
+
+    Route::get('/users', [AdminUserController::class, 'index']);
+    Route::post('/users', [AdminUserController::class, 'store']);
+    Route::get('/users/{user}', [AdminUserController::class, 'show']);
+    Route::put('/users/{user}', [AdminUserController::class, 'update']);
+    Route::delete('/users/{user}', [AdminUserController::class, 'destroy']);
+
+    Route::get('/settings', [AdminSettingController::class, 'index']);
+    Route::put('/settings', [AdminSettingController::class, 'update']);
 
     // Explicitly ensure statuses endpoints do not exist by not defining them.
 });
