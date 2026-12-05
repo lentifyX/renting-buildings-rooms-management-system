@@ -1,3 +1,67 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html, body {
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+  }
+  body {
+    overscroll-behavior: none;
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+  main > :first-child {
+    margin-top: 0 !important;
+  }
+  main > :last-child {
+    margin-bottom: 0 !important;
+  }
+}
+
+@layer components {
+  .glass-card-shadow {
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 16px 36px -8px rgba(8, 51, 88, 0.10);
+  }
+  .glass-modal-shadow {
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.95), 0 24px 48px -12px rgba(8, 51, 88, 0.28);
+  }
+  .coral-cta-shadow {
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4), 0 12px 24px -6px rgba(252, 60, 60, 0.35);
+  }
+  .glass-input-box {
+    border: 1px solid #dadada;
+    box-shadow: 0 4px 16px rgba(8, 51, 88, 0.06);
+  }
+}
+
+@layer utilities {
+  .font-display-hero { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+  .font-headline-lg { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+  .font-headline-md { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+  .font-headline-sm { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+  .font-body-lg { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+  .font-body-md { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+  .font-body-sm { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+  .font-label-pill { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+  .font-label-eyebrow { font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; }
+  .font-data-mono { font-family: "Space Mono", ui-monospace, SFMono-Regular, monospace; }
+
+  .text-display-hero { font-size: 48px; line-height: 56px; font-weight: 700; }
+  .text-display-hero-mobile { font-size: 32px; line-height: 40px; font-weight: 700; }
+  .text-headline-lg { font-size: 36px; line-height: 44px; font-weight: 700; }
+  .text-headline-md { font-size: 24px; line-height: 32px; font-weight: 700; }
+  .text-headline-sm { font-size: 20px; line-height: 28px; font-weight: 600; }
+  .text-body-lg { font-size: 18px; line-height: 28px; font-weight: 400; }
+  .text-body-md { font-size: 15px; line-height: 24px; font-weight: 400; }
+  .text-body-sm { font-size: 13px; line-height: 18px; font-weight: 500; }
+  .text-label-pill { font-size: 13px; line-height: 16px; font-weight: 600; }
+  .text-label-eyebrow { font-size: 11px; line-height: 16px; letter-spacing: 0.08em; font-weight: 700; }
+  .text-data-mono { font-size: 13px; line-height: 18px; font-weight: 400; }
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  line-height: 1;
+}
