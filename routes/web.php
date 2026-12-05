@@ -1,18 +1,21 @@
 <?php
 
+use App\Livewire\Admin\BuildingsManager;
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('/', function () {
+        return redirect()->to('/admin/buildings');
+    });
+    Route::get('/buildings', BuildingsManager::class)->name('admin.buildings');
+});
+
+// Ensure /admin/statuses is not accessible (Issue #4 AC)
+Route::get('/admin/statuses', function () {
+    abort(404);
+})->middleware(['auth', 'admin']);
+
