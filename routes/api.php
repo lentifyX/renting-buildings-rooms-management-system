@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\Admin\AdminBuildingController;
 use App\Http\Controllers\Api\Admin\AdminRoomController;
 use App\Http\Controllers\Api\Public\PublicBuildingController;
+use App\Http\Controllers\Api\Public\PublicRoomController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -12,6 +13,8 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 // Public API
 Route::get('/buildings', [PublicBuildingController::class, 'index']);
+Route::get('/rooms', [PublicRoomController::class, 'index']);
+Route::get('/rooms/{id}', [PublicRoomController::class, 'show']);
 
 // Admin API
 Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function () {

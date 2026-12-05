@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $title ?? (config('app.name', 'Blue Rent') . ' — Curated Spaces. Effortless Stays.') }}</title>
+    <title>{{ $title ?? 'Blue Rent' }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -11,108 +11,117 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 </head>
-<body class="relative bg-offwhite-base font-body-md text-body-md text-on-surface antialiased min-h-screen overflow-x-hidden flex flex-col">
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-        <div class="absolute -top-32 -left-20 w-[540px] h-[540px] rounded-full bg-ocean-base/15 blur-[80px]"></div>
-        <div class="absolute top-1/3 -right-32 w-[600px] h-[600px] rounded-full bg-ocean-light/10 blur-[80px]"></div>
-        <div class="absolute -bottom-24 left-1/3 w-[480px] h-[480px] rounded-full bg-coral-base/10 blur-[80px]"></div>
-    </div>
-
-    @php
-        $authUser = auth()->user();
-        $isAdmin = $authUser && method_exists($authUser, 'hasRole') ? $authUser->hasRole('admin') : false;
-        $isBuyer = $authUser && method_exists($authUser, 'hasRole') ? $authUser->hasRole('buyer') : (bool) $authUser;
-        $navLink = 'text-on-surface-variant hover:text-navy-base font-label-pill text-label-pill transition-colors';
-        $navActive = 'bg-primary-container text-on-primary px-space-md py-space-xs rounded-full font-label-pill text-label-pill transition-colors';
-    @endphp
-
-    <header class="fixed top-4 left-0 right-0 z-50 px-margin-sm lg:px-margin pointer-events-none">
-        <div class="max-w-7xl mx-auto">
-            <div class="h-20 w-full rounded-full bg-offwhite-light/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] px-6 flex items-center justify-between pointer-events-auto border border-offwhite-light/90">
-                <a href="{{ url('/') }}" class="flex items-center gap-space-md">
-                    <img alt="Blue Rent Logo" class="h-9 w-9 rounded-full object-contain bg-offwhite-base p-1" src="{{ asset('images/logos/blue-rent.png') }}">
-                    <span class="font-headline-sm text-headline-sm text-navy-base tracking-tight">Blue Rent</span>
-                </a>
-
-                <nav class="hidden lg:flex items-center gap-space-lg">
-                    <a href="{{ url('/') }}" class="{{ request()->is('/') ? $navActive : $navLink }}">Home</a>
-                    <a href="{{ url('/rooms') }}" class="{{ request()->is('rooms*') ? $navActive : $navLink }}">Explore Rooms</a>
-                    <a href="{{ url('/reserve') }}" class="{{ request()->is('reserve*') ? $navActive : $navLink }}">Reserve Now</a>
-                    <a href="{{ url('/booking') }}" class="{{ request()->is('booking*') ? $navActive : $navLink }}">Check Booking</a>
-                    @auth
-                        @if($isBuyer && !$isAdmin)
-                            <a href="{{ url('/my-bookings') }}" class="{{ request()->is('my-bookings*') ? $navActive : $navLink }}">My Bookings</a>
-                        @endif
-                    @endauth
-                </nav>
-
-                <div class="flex items-center gap-space-sm">
-                    @guest
-                        <a href="{{ url('/register') }}" class="hidden sm:inline-flex items-center justify-center font-label-pill text-label-pill h-10 px-space-lg rounded-full bg-offwhite-base border border-offwhite-dark text-navy-base hover:border-ocean-base transition-all">Register</a>
-                        <a href="{{ url('/login') }}" class="inline-flex items-center justify-center font-label-pill text-label-pill h-10 px-space-lg rounded-full bg-coral-base text-offwhite-light hover:bg-coral-dark transition-all shadow-[0_1px_8px_rgba(0,0,0,0.04)]">Login</a>
-                    @else
-                        @if($isAdmin)
-                            <a href="{{ url('/admin') }}" class="hidden sm:inline-flex items-center justify-center font-label-pill text-label-pill h-10 px-space-lg rounded-full bg-offwhite-base border border-offwhite-dark text-navy-base hover:border-ocean-base transition-all">Admin PMS</a>
-                        @else
-                            <a href="{{ url('/my-bookings') }}" class="hidden sm:inline-flex items-center justify-center font-label-pill text-label-pill h-10 px-space-lg rounded-full bg-offwhite-base border border-offwhite-dark text-navy-base hover:border-ocean-base transition-all">My Bookings</a>
-                            <span class="hidden md:inline-flex items-center px-3 py-1 rounded-full bg-surface-container-low border border-offwhite-dark font-label-pill text-[12px] text-navy-base max-w-[160px] truncate">{{ $authUser->name }}</span>
-                        @endif
-                        <form method="POST" action="{{ url('/logout') }}" class="inline-flex">
-                            @csrf
-                            <button type="submit" class="inline-flex items-center justify-center font-label-pill text-label-pill h-10 px-space-lg rounded-full bg-coral-base text-offwhite-light hover:bg-coral-dark transition-all shadow-[0_1px_8px_rgba(0,0,0,0.04)]">Logout</button>
-                        </form>
-                    @endguest
-                    <button type="button" id="mobile-nav-toggle" onclick="(function(){var el=document.getElementById('mobile-guest-nav'); if(el){el.classList.toggle('hidden');}})()" class="lg:hidden w-10 h-10 rounded-full flex items-center justify-center text-navy-base hover:bg-surface-container-high transition-colors" aria-label="Open menu">
-                        <span class="material-symbols-outlined text-[22px]">menu</span>
-                    </button>
+<body class="bg-offwhite-base font-body-md text-on-surface antialiased overflow-x-hidden">
+@php
+    $authUser = auth()->user();
+    $isAdmin = $authUser && method_exists($authUser, 'hasRole') ? $authUser->hasRole('admin') : false;
+@endphp
+<div class="min-h-screen flex flex-col">
+    <header class="fixed top-0 left-0 right-0 z-50 w-full bg-offwhite-light/75 backdrop-blur-xl border-b border-offwhite-light/20">
+        <div class="w-full px-6 md:px-12 py-4 flex items-center justify-between">
+            <a href="{{ route('home') }}" class="flex items-center gap-2">
+                <div class="text-ocean-base">
+                    <svg class="w-8 h-8" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path>
+                        <path d="M39.5563 34.4511L24.8486 10.8886C24.4571 10.2607 23.5429 10.2607 23.1514 10.8886L8.44365 34.4511C8.30347 34.6758 8.25 34.929 8.25 35.1823C8.25 37.6833 15.2583 41.3874 24 41.3874C32.7417 41.3874 39.75 37.6833 39.75 35.1823C39.75 34.929 39.6965 34.6758 39.5563 34.4511Z" fill="currentColor" fill-opacity="0.5"></path>
+                    </svg>
                 </div>
+                <div>
+                    <h2 class="text-navy-base font-headline-lg text-xl tracking-tight leading-none">Blue Rent</h2>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-ocean-base"></span>
+                        <span class="font-label-eyebrow text-[10px] text-navy-light tracking-wider uppercase">Online</span>
+                    </div>
+                </div>
+            </a>
+            <div class="hidden md:flex items-center gap-6 lg:gap-8">
+                <a class="font-label-pill text-label-pill text-navy-base hover:text-ocean-base transition-colors {{ request()->routeIs('home') ? 'text-ocean-base' : '' }}" href="{{ route('home') }}">Home</a>
+                <a class="font-label-pill text-label-pill text-navy-base hover:text-ocean-base transition-colors {{ request()->routeIs('rooms') ? 'text-ocean-base' : '' }}" href="{{ route('rooms') }}">Rooms</a>
+                <a class="font-label-pill text-label-pill text-navy-base hover:text-ocean-base transition-colors {{ request()->routeIs('booking.lookup') ? 'text-ocean-base' : '' }}" href="{{ route('booking.lookup') }}">Track Booking</a>
             </div>
-
-            <div id="mobile-guest-nav" class="hidden lg:hidden mt-2 rounded-lg bg-offwhite-light/95 backdrop-blur-xl border border-offwhite-dark p-4 shadow-xl pointer-events-auto flex flex-col gap-2">
-                <a href="{{ url('/') }}" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Home</a>
-                <a href="{{ url('/rooms') }}" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Explore Rooms</a>
-                <a href="{{ url('/reserve') }}" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Reserve Now</a>
-                <a href="{{ url('/booking') }}" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Check Booking</a>
-                @guest
-                    <a href="{{ url('/login') }}" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Login</a>
-                    <a href="{{ url('/register') }}" class="px-4 py-2.5 rounded-full font-label-pill text-coral-base hover:bg-surface-container-low">Register</a>
-                @else
+            <div class="hidden md:flex items-center gap-4">
+                @auth
                     @if($isAdmin)
-                        <a href="{{ url('/admin') }}" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">Admin PMS</a>
+                        <a href="{{ url('/admin') }}" class="h-9 px-5 rounded-full bg-ocean-base hover:bg-ocean-dark text-offwhite-light text-sm font-semibold flex items-center transition-colors">Admin PMS</a>
                     @else
-                        <a href="{{ url('/my-bookings') }}" class="px-4 py-2.5 rounded-full font-label-pill text-navy-base hover:bg-surface-container-low">My Bookings</a>
+                        <a href="{{ url('/my-bookings') }}" class="h-9 px-5 rounded-full bg-offwhite-base border border-offwhite-dark text-navy-base hover:border-ocean-base text-sm font-medium flex items-center transition-colors">My Bookings</a>
                     @endif
-                    <form method="POST" action="{{ url('/logout') }}">
-                        @csrf
-                        <button type="submit" class="w-full text-left px-4 py-2.5 rounded-full font-label-pill text-coral-base hover:bg-surface-container-low">Logout</button>
-                    </form>
-                @endguest
+                    <form method="POST" action="{{ url('/logout') }}" class="inline">@csrf<button type="submit" class="h-9 px-5 rounded-full bg-offwhite-light text-navy-base hover:bg-coral-base hover:text-offwhite-light text-sm font-medium border border-offwhite-dark transition-colors">Logout</button></form>
+                @else
+                    <a href="{{ route('login') }}" class="h-9 px-5 rounded-full bg-offwhite-light text-navy-base hover:bg-offwhite-base text-sm font-medium flex items-center transition-colors border border-offwhite-dark">Log In</a>
+                    <a href="{{ route('register') }}" class="h-9 px-6 rounded-full bg-coral-base hover:bg-coral-dark text-offwhite-light text-sm font-medium flex items-center transition-colors shadow-sm coral-cta-shadow">Register</a>
+                @endauth
             </div>
+            <button id="guest-mobile-toggle" type="button" class="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-offwhite-light text-navy-base border border-offwhite-dark" aria-label="Menu">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+        <div id="guest-mobile-menu" class="md:hidden hidden border-t border-offwhite-dark bg-offwhite-light/95 px-6 py-4 flex flex-col gap-3">
+            <a class="font-label-pill text-navy-base" href="{{ route('home') }}">Home</a>
+            <a class="font-label-pill text-navy-base" href="{{ route('rooms') }}">Rooms</a>
+            <a class="font-label-pill text-navy-base" href="{{ route('booking.lookup') }}">Track Booking</a>
+            @auth
+                @if($isAdmin)
+                    <a class="font-label-pill text-navy-base" href="{{ url('/admin') }}">Admin PMS</a>
+                @else
+                    <a class="font-label-pill text-navy-base" href="{{ url('/my-bookings') }}">My Bookings</a>
+                @endif
+                <form method="POST" action="{{ url('/logout') }}">@csrf<button type="submit" class="font-label-pill text-navy-base text-left">Logout</button></form>
+            @else
+                <a class="font-label-pill text-navy-base" href="{{ route('login') }}">Log In</a>
+                <a class="font-label-pill text-coral-base" href="{{ route('register') }}">Register</a>
+            @endauth
         </div>
     </header>
-
-    <main class="relative z-10 w-full pt-24 flex-1 max-w-7xl mx-auto px-margin-sm lg:px-margin">
-        {{ $slot ?? '' }}
-        @yield('content')
+    <main class="flex-grow pt-28 md:pt-32 pb-24 px-6 md:px-12 lg:px-24 flex flex-col items-center bg-offwhite-base">
+        <div class="w-full max-w-7xl mx-auto">
+            {{ $slot }}
+        </div>
     </main>
-
-    <footer class="relative z-10 w-full mt-margin-lg bg-surface-container-lowest/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] border-t border-offwhite-dark/60">
-        <div class="max-w-7xl mx-auto px-margin-sm lg:px-margin py-margin-lg flex flex-col md:flex-row items-center justify-between gap-space-md">
-            <div class="flex items-center gap-space-md">
-                <img alt="Blue Rent Logo" class="h-7 w-7 rounded-full object-contain bg-offwhite-base p-0.5" src="{{ asset('images/logos/blue-rent.png') }}">
-                <span class="font-headline-sm text-headline-sm text-navy-base">Blue Rent</span>
-                <span class="font-body-sm text-body-sm text-on-surface-variant ml-space-sm">Boutique Hospitality &amp; Property Portals</span>
+    <footer class="w-full bg-offwhite-base border-t border-offwhite-dark/40 py-12 px-6 md:px-12 lg:px-24">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-2 flex flex-col gap-4">
+                <div class="flex items-center gap-2">
+                    <div class="text-ocean-base">
+                        <svg class="w-6 h-6" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M13.8261 30.5736C16.7203 29.8826 20.2244 29.4783 24 29.4783C27.7756 29.4783 31.2797 29.8826 34.1739 30.5736C36.9144 31.2278 39.9967 32.7669 41.3563 33.8352L24.8486 7.36089C24.4571 6.73303 23.5429 6.73303 23.1514 7.36089L6.64374 33.8352C8.00331 32.7669 11.0856 31.2278 13.8261 30.5736Z" fill="currentColor"></path></svg>
+                    </div>
+                    <span class="text-navy-base font-headline-lg text-xl">Blue Rent</span>
+                </div>
+                <p class="text-navy-light text-sm max-w-sm leading-relaxed">Blue Rent is a web-based property booking platform that lets guests browse verified buildings, check room availability, compare details, and confirm stays in a guided flow.</p>
+                <p class="text-navy-light/70 text-xs mt-4">© {{ date('Y') }} Blue Rent. All rights reserved.</p>
             </div>
-            <div class="flex items-center gap-space-lg font-body-sm text-body-sm text-on-surface-variant flex-wrap justify-center">
-                <a class="hover:text-navy-base transition-colors" href="{{ url('/rooms') }}">Explore Rooms</a>
-                <a class="hover:text-navy-base transition-colors" href="{{ url('/reserve') }}">Reserve</a>
-                <a class="hover:text-navy-base transition-colors" href="{{ url('/booking') }}">Check Booking</a>
-                <a class="hover:text-navy-base transition-colors" href="{{ url('/my-bookings') }}">My Bookings</a>
-                <a class="hover:text-coral-base font-semibold transition-colors" href="{{ url('/admin') }}">Admin PMS</a>
+            <div class="flex flex-col gap-4">
+                <h4 class="text-navy-base font-label-eyebrow text-sm tracking-widest uppercase">Explore</h4>
+                <div class="flex flex-col gap-3">
+                    <a class="text-navy-light hover:text-ocean-base text-sm transition-colors" href="{{ route('home') }}">Home</a>
+                    <a class="text-navy-light hover:text-ocean-base text-sm transition-colors" href="{{ route('rooms') }}">Rooms</a>
+                    <a class="text-navy-light hover:text-ocean-base text-sm transition-colors" href="{{ route('booking.lookup') }}">Track Booking</a>
+                </div>
             </div>
-            <div class="font-data-mono text-data-mono text-on-surface-variant">© 2026 Blue Rent Living. All rights reserved.</div>
+            <div class="flex flex-col gap-4">
+                <h4 class="text-navy-base font-label-eyebrow text-sm tracking-widest uppercase">Account</h4>
+                <div class="flex flex-col gap-3">
+                    @auth
+                        @if(!$isAdmin)<a class="text-navy-light hover:text-ocean-base text-sm transition-colors" href="{{ url('/my-bookings') }}">My Bookings</a>@endif
+                        <a class="text-navy-light hover:text-ocean-base text-sm transition-colors" href="{{ url('/admin') }}">Admin</a>
+                    @else
+                        <a class="text-navy-light hover:text-ocean-base text-sm transition-colors" href="{{ route('login') }}">Log In</a>
+                        <a class="text-navy-light hover:text-ocean-base text-sm transition-colors" href="{{ route('register') }}">Register</a>
+                    @endauth
+                </div>
+            </div>
         </div>
     </footer>
-    @livewireScripts
+</div>
+@livewireScripts
+<script>
+(function() {
+    var btn = document.getElementById('guest-mobile-toggle');
+    var menu = document.getElementById('guest-mobile-menu');
+    if (btn && menu) {
+        btn.addEventListener('click', function() { menu.classList.toggle('hidden'); });
+    }
+})();
+</script>
 </body>
 </html>
