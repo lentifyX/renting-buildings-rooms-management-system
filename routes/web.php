@@ -1,18 +1,20 @@
 <?php
 
+use App\Livewire\Admin\RoomsManager;
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
-| be assigned to the "web" middleware group. Make something great!
-|
-*/
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
+    Route::get('/', function () {
+        return redirect()->to('/admin/rooms');
+    });
+    Route::get('/rooms', RoomsManager::class)->name('admin.rooms');
+});
+
+Route::get('/admin/statuses', function () {
+    abort(404);
+})->middleware(['auth', 'admin']);
+
