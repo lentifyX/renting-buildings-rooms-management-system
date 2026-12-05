@@ -3,6 +3,8 @@
 use App\Http\Controllers\Auth\AuthController;
 use App\Livewire\Admin\BuildingsManager;
 use App\Livewire\Admin\RoomsManager;
+use App\Livewire\Admin\SettingsManager;
+use App\Livewire\Admin\UsersManager;
 use App\Livewire\ShowRooms;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Route;
@@ -48,6 +50,8 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     });
     Route::get('/buildings', BuildingsManager::class)->name('admin.buildings');
     Route::get('/rooms', RoomsManager::class)->name('admin.rooms');
+    Route::get('/users', UsersManager::class)->name('admin.users');
+    Route::get('/settings', SettingsManager::class)->name('admin.settings');
 });
 
 // Ensure /admin/statuses is not accessible (Issue #4 AC)
