@@ -12,7 +12,19 @@ class EnsureAdmin
     {
         $user = $request->user();
 
-        if (! $user || ! $user->hasRole('admin')) {
+        if (! $user) {
+            if ($request->expectsJson()) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Unauthenticated.',
+                    'data' => null,
+                ], 401);
+            }
+
+            return redirect()->route('login');
+        }
+
+        if (! $user->hasRole('admin')) {
             if ($request->expectsJson()) {
                 abort(403, 'Forbidden');
             }

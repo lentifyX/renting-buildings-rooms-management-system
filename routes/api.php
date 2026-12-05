@@ -2,10 +2,21 @@
 
 use App\Http\Controllers\Api\Admin\AdminBuildingController;
 use App\Http\Controllers\Api\Admin\AdminRoomController;
+use App\Http\Controllers\Api\Auth\AuthApiController;
 use App\Http\Controllers\Api\Public\PublicBuildingController;
 use App\Http\Controllers\Api\Public\PublicRoomController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+Route::prefix('auth')->group(function () {
+    Route::post('/register', [AuthApiController::class, 'register']);
+    Route::post('/login', [AuthApiController::class, 'login']);
+
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::post('/logout', [AuthApiController::class, 'logout']);
+        Route::get('/me', [AuthApiController::class, 'me']);
+    });
+});
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
