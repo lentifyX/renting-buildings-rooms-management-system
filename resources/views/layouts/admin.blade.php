@@ -38,7 +38,6 @@
                     <span class="material-symbols-outlined text-[18px]">close</span>
                 </button>
             </div>
-
             <nav class="flex flex-col gap-space-xs overflow-y-auto max-h-[calc(100vh-210px)] pr-1">
                 <a href="{{ url('/admin') }}" class="{{ request()->is('admin') ? $navActive : $navIdle }}">
                     <span class="material-symbols-outlined text-[18px]">space_dashboard</span><span>Dashboard</span>
