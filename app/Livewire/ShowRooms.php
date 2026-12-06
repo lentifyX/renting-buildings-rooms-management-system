@@ -3,8 +3,8 @@
 namespace App\Livewire;
 
 use App\Models\Building;
-use App\Models\Reservation;
 use App\Models\Room;
+use App\Services\RoomAvailabilityService;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 
@@ -72,24 +72,6 @@ class ShowRooms extends Component
         $this->redirectRoute('reserve', $params);
     }
 
-    private function unavailableRoomIdsForRange($checkIn, $checkOut, array $roomIds): array
-    {
-        if (empty($roomIds) || ! $checkIn || ! $checkOut) {
-            return [];
-        }
-        return Reservation::query()
-            ->whereIn('room_id', $roomIds)
-            ->whereHas('status', fn ($q) => $q->where('status', '!=', 'Cancelled'))
-            ->where(function ($q) use ($checkIn, $checkOut) {
-                $q->where('check_in', '<', $checkOut)
-                    ->where('check_out', '>', $checkIn);
-            })
-            ->pluck('room_id')
-            ->unique()
-            ->values()
-            ->all();
-    }
-
     public function render()
     {
         $buildings = Building::query()->active()->orderBy('name')->get();
@@ -133,7 +115,11 @@ class ShowRooms extends Component
 
         $unavailableIds = [];
         if ($this->checkIn && $this->checkOut) {
-            $unavailableIds = $this->unavailableRoomIdsForRange($this->checkIn, $this->checkOut, $rooms->pluck('id')->all());
+            $unavailableIds = app(RoomAvailabilityService::class)->unavailableRoomIds(
+                $this->checkIn,
+                $this->checkOut,
+                $rooms->pluck('id')->all()
+            );
         }
 
         $quickViewRoom = null;

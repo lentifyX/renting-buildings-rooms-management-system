@@ -3,15 +3,20 @@
 namespace App\Http\Controllers\Api\Public;
 
 use App\Http\Controllers\Controller;
-use App\Models\Reservation;
 use App\Models\Room;
+use App\Services\RoomAvailabilityService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class PublicRoomController extends Controller
 {
-    public function index(Request $request): JsonResponse
+    public function index(Request $request, RoomAvailabilityService $availability): JsonResponse
     {
+        $validatedDates = $request->validate([
+            'check_in' => ['nullable', 'required_with:check_out', 'date_format:Y-m-d'],
+            'check_out' => ['nullable', 'required_with:check_in', 'date_format:Y-m-d', 'after:check_in'],
+        ]);
+
         $query = Room::query()
             ->with('building')
             ->where('is_available', true)
@@ -50,16 +55,17 @@ class PublicRoomController extends Controller
             });
         }
 
-        $checkIn = $request->filled('check_in') ? $request->check_in : null;
-        $checkOut = $request->filled('check_out') ? $request->check_out : null;
+        $checkIn = $validatedDates['check_in'] ?? null;
+        $checkOut = $validatedDates['check_out'] ?? null;
         $withAvailability = $checkIn && $checkOut;
 
         $rooms = $query->get();
 
         if ($withAvailability) {
-            $unavailableIds = $this->unavailableRoomIdsForRange($checkIn, $checkOut, $rooms->pluck('id')->all());
+            $unavailableIds = $availability->unavailableRoomIds($checkIn, $checkOut, $rooms->pluck('id')->all());
             $rooms = $rooms->map(function (Room $room) use ($unavailableIds) {
                 $room->setAttribute('is_available_for_dates', ! in_array($room->id, $unavailableIds, true));
+
                 return $room;
             });
         }
@@ -89,6 +95,7 @@ class PublicRoomController extends Controller
             if ($room->getAttribute('is_available_for_dates') !== null) {
                 $payload['is_available_for_dates'] = (bool) $room->getAttribute('is_available_for_dates');
             }
+
             return $payload;
         });
 
@@ -99,8 +106,13 @@ class PublicRoomController extends Controller
         ]);
     }
 
-    public function show(Request $request, $id): JsonResponse
+    public function show(Request $request, $id, RoomAvailabilityService $availability): JsonResponse
     {
+        $validatedDates = $request->validate([
+            'check_in' => ['nullable', 'required_with:check_out', 'date_format:Y-m-d'],
+            'check_out' => ['nullable', 'required_with:check_in', 'date_format:Y-m-d', 'after:check_in'],
+        ]);
+
         $room = Room::query()
             ->with('building')
             ->where('is_available', true)
@@ -116,8 +128,12 @@ class PublicRoomController extends Controller
         }
 
         $isAvailableForDates = null;
-        if ($request->filled('check_in') && $request->filled('check_out')) {
-            $unavailableIds = $this->unavailableRoomIdsForRange($request->check_in, $request->check_out, [$room->id]);
+        if (isset($validatedDates['check_in'], $validatedDates['check_out'])) {
+            $unavailableIds = $availability->unavailableRoomIds(
+                $validatedDates['check_in'],
+                $validatedDates['check_out'],
+                [$room->id]
+            );
             $isAvailableForDates = ! in_array($room->id, $unavailableIds, true);
         }
 
@@ -152,23 +168,5 @@ class PublicRoomController extends Controller
             'message' => 'Room retrieved successfully.',
             'data' => $payload,
         ]);
-    }
-
-    private function unavailableRoomIdsForRange($checkIn, $checkOut, array $roomIds): array
-    {
-        if (empty($roomIds)) {
-            return [];
-        }
-        return Reservation::query()
-            ->whereIn('room_id', $roomIds)
-            ->whereHas('status', fn ($q) => $q->where('status', '!=', 'Cancelled'))
-            ->where(function ($q) use ($checkIn, $checkOut) {
-                $q->where('check_in', '<', $checkOut)
-                    ->where('check_out', '>', $checkIn);
-            })
-            ->pluck('room_id')
-            ->unique()
-            ->values()
-            ->all();
     }
 }
