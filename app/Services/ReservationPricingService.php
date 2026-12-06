@@ -2,12 +2,10 @@
 
 namespace App\Services;
 
-use App\Models\Reservation;
 use App\Models\Room;
 use App\Models\Setting;
-use App\Models\Status;
 use Illuminate\Support\Carbon;
-use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Validator;
 
 class ReservationPricingService
 {
@@ -16,17 +14,19 @@ class ReservationPricingService
      */
     public function calculate(Room $room, string $checkInDate, string $checkOutDate): array
     {
-        $checkIn = Carbon::parse($checkInDate)->startOfDay();
-        $checkOut = Carbon::parse($checkOutDate)->startOfDay();
-        $nights = $checkIn->diffInDays($checkOut);
+        Validator::make([
+            'check_in_date' => $checkInDate,
+            'check_out_date' => $checkOutDate,
+        ], [
+            'check_in_date' => ['required', 'date_format:Y-m-d'],
+            'check_out_date' => ['required', 'date_format:Y-m-d', 'after:check_in_date'],
+        ])->validate();
 
-        if ($nights < 1) {
-            throw ValidationException::withMessages([
-                'check_out_date' => 'The check-out date must be after the check-in date.',
-            ]);
-        }
+        $checkIn = Carbon::createFromFormat('!Y-m-d', $checkInDate);
+        $checkOut = Carbon::createFromFormat('!Y-m-d', $checkOutDate);
+        $nights = (int) $checkIn->diffInDays($checkOut);
 
-        $baseAmount = round($nights * (float) $room->price, 2);
+        $baseAmount = round($nights * (float) $room->room_price, 2);
         $taxRate = (float) Setting::getValue('tax_rate', 0);
         $taxAmount = round($baseAmount * ($taxRate / 100), 2);
         $total = round($baseAmount + $taxAmount, 2);
@@ -36,27 +36,5 @@ class ReservationPricingService
             'base_amount' => $baseAmount,
             'price' => $total,
         ];
-    }
-
-    public function assertAvailable(int $roomId, string $checkInDate, string $checkOutDate, ?int $ignoreReservationId = null, string $errorKey = 'check_in_date'): void
-    {
-        // Serialize availability checks per room to prevent overlapping inserts.
-        Room::query()->whereKey($roomId)->lockForUpdate()->first();
-
-        $cancelledId = Status::query()->where('status', Status::CANCELLED)->value('id');
-
-        $conflict = Reservation::query()
-            ->where('room_id', $roomId)
-            ->when($cancelledId, fn ($q) => $q->where('status_id', '!=', $cancelledId))
-            ->when($ignoreReservationId, fn ($q) => $q->where('id', '!=', $ignoreReservationId))
-            ->whereDate('check_in_date', '<', $checkOutDate)
-            ->whereDate('check_out_date', '>', $checkInDate)
-            ->exists();
-
-        if ($conflict) {
-            throw ValidationException::withMessages([
-                $errorKey => 'The selected dates conflict with an existing reservation for this room.',
-            ]);
-        }
     }
 }

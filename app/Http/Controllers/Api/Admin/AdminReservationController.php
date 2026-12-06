@@ -4,13 +4,10 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Reservation;
-use App\Models\Room;
-use App\Models\Status;
-use App\Services\ReservationPricingService;
+use App\Services\ReservationBookingService;
+use App\Support\CaseInsensitiveSearch;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
 
 class AdminReservationController extends Controller
 {
@@ -32,13 +29,13 @@ class AdminReservationController extends Controller
         if ($request->filled('search')) {
             $search = trim((string) $request->search);
             $query->where(function ($q) use ($search) {
-                $q->where('booking_code', 'ilike', "%{$search}%")
-                    ->orWhere('guest_name', 'ilike', "%{$search}%")
-                    ->orWhere('guest_email', 'ilike', "%{$search}%")
-                    ->orWhereHas('room', function ($roomQuery) use ($search) {
-                        $roomQuery->whereRaw('CAST(number AS TEXT) ILIKE ?', ["%{$search}%"])
-                            ->orWhere('name', 'ilike', "%{$search}%");
-                    });
+                CaseInsensitiveSearch::where($q, 'booking_code', $search);
+                CaseInsensitiveSearch::where($q, 'guest_name', $search, or: true);
+                CaseInsensitiveSearch::where($q, 'guest_email', $search, or: true);
+                $q->orWhereHas('room', function ($roomQuery) use ($search) {
+                    CaseInsensitiveSearch::where($roomQuery, 'number', $search, castToText: true);
+                    CaseInsensitiveSearch::where($roomQuery, 'name', $search, or: true);
+                });
             });
         }
 
@@ -51,18 +48,10 @@ class AdminReservationController extends Controller
         ]);
     }
 
-    public function store(Request $request, ReservationPricingService $pricing): JsonResponse
+    public function store(Request $request, ReservationBookingService $booking): JsonResponse
     {
         $validated = $this->validatePayload($request);
-        $room = Room::findOrFail((int) $validated['room_id']);
-        $this->validateGuestCount($room, (int) $validated['guests_count']);
-
-        $reservation = DB::transaction(function () use ($validated, $room, $pricing) {
-            $pricing->assertAvailable($room->id, $validated['check_in_date'], $validated['check_out_date']);
-            $amounts = $pricing->calculate($room, $validated['check_in_date'], $validated['check_out_date']);
-
-            return Reservation::create($this->payload($validated, $room->id, $amounts));
-        });
+        $reservation = $booking->createReservation($validated);
 
         $reservation->load(['room.building', 'status', 'user']);
 
@@ -84,17 +73,10 @@ class AdminReservationController extends Controller
         ]);
     }
 
-    public function update(Request $request, Reservation $reservation, ReservationPricingService $pricing): JsonResponse
+    public function update(Request $request, Reservation $reservation, ReservationBookingService $booking): JsonResponse
     {
         $validated = $this->validatePayload($request);
-        $room = Room::findOrFail((int) $validated['room_id']);
-        $this->validateGuestCount($room, (int) $validated['guests_count']);
-
-        DB::transaction(function () use ($validated, $room, $pricing, $reservation) {
-            $pricing->assertAvailable($room->id, $validated['check_in_date'], $validated['check_out_date'], $reservation->id);
-            $amounts = $pricing->calculate($room, $validated['check_in_date'], $validated['check_out_date']);
-            $reservation->update($this->payload($validated, $room->id, $amounts));
-        });
+        $reservation = $booking->updateReservation($reservation, $validated);
 
         $reservation->load(['room.building', 'status', 'user']);
 
@@ -105,13 +87,13 @@ class AdminReservationController extends Controller
         ]);
     }
 
-    public function updateStatus(Request $request, Reservation $reservation): JsonResponse
+    public function updateStatus(Request $request, Reservation $reservation, ReservationBookingService $booking): JsonResponse
     {
         $validated = $request->validate([
             'status_id' => ['required', 'integer', 'exists:statuses,id'],
         ]);
 
-        $reservation->update(['status_id' => (int) $validated['status_id']]);
+        $reservation = $booking->updateStatus($reservation, (int) $validated['status_id']);
         $reservation->load(['room.building', 'status', 'user']);
 
         return response()->json([
@@ -142,43 +124,11 @@ class AdminReservationController extends Controller
             'guest_email' => ['required', 'email', 'max:255'],
             'guest_phone' => ['nullable', 'string', 'max:40'],
             'guests_count' => ['required', 'integer', 'min:1'],
-            'check_in_date' => ['required', 'date'],
-            'check_out_date' => ['required', 'date', 'after:check_in_date'],
+            'check_in_date' => ['required', 'date_format:Y-m-d'],
+            'check_out_date' => ['required', 'date_format:Y-m-d', 'after:check_in_date'],
             'check_in_time' => ['nullable', 'string', 'max:10'],
             'notes' => ['nullable', 'string'],
         ]);
-    }
-
-    private function validateGuestCount(Room $room, int $guestCount): void
-    {
-        if ($guestCount > (int) $room->people_number) {
-            throw ValidationException::withMessages([
-                'guests_count' => 'Guests count exceeds the room capacity.',
-            ]);
-        }
-    }
-
-    /**
-     * @param array{nights:int,base_amount:float,price:float} $amounts
-     */
-    private function payload(array $validated, int $roomId, array $amounts): array
-    {
-        return [
-            'room_id' => $roomId,
-            'status_id' => (int) $validated['status_id'],
-            'user_id' => $validated['user_id'] ?? null,
-            'guest_name' => $validated['guest_name'],
-            'guest_email' => $validated['guest_email'],
-            'guest_phone' => $validated['guest_phone'] ?? null,
-            'guests_count' => (int) $validated['guests_count'],
-            'check_in_date' => $validated['check_in_date'],
-            'check_out_date' => $validated['check_out_date'],
-            'check_in_time' => $validated['check_in_time'] ?? null,
-            'nights' => $amounts['nights'],
-            'base_amount' => $amounts['base_amount'],
-            'price' => $amounts['price'],
-            'notes' => $validated['notes'] ?? null,
-        ];
     }
 
     private function transform(Reservation $reservation): array

@@ -1,4 +1,3 @@
-<x-layouts.admin>
     @php
         $statusBadge = [
             'Pending' => 'bg-coral-light text-offwhite-light',
@@ -237,4 +236,3 @@
             </div>
         </div>
     @endif
-</x-layouts.admin>

@@ -1,4 +1,4 @@
-<x-layouts.admin>
+@component('layouts.admin')
     @php
         $currency = \Illuminate\Support\Facades\Schema::hasTable('settings') ? (\App\Models\Setting::getValue('currency_symbol', '$')) : '$';
         $todayLabel = \Illuminate\Support\Carbon::today()->format('M d, Y');
@@ -138,4 +138,4 @@
             </div>
         </section>
     </div>
-</x-layouts.admin>
+@endcomponent

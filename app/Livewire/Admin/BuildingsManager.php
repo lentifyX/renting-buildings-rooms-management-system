@@ -3,6 +3,7 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Building;
+use App\Support\CaseInsensitiveSearch;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -121,10 +122,10 @@ class BuildingsManager extends Component
         if (trim($this->search) !== '') {
             $search = trim($this->search);
             $query->where(function ($q) use ($search) {
-                $q->where('name', 'ilike', "%{$search}%")
-                    ->orWhere('number', 'ilike', "%{$search}%")
-                    ->orWhere('city', 'ilike', "%{$search}%")
-                    ->orWhere('address', 'ilike', "%{$search}%");
+                CaseInsensitiveSearch::where($q, 'name', $search);
+                CaseInsensitiveSearch::where($q, 'number', $search, or: true);
+                CaseInsensitiveSearch::where($q, 'city', $search, or: true);
+                CaseInsensitiveSearch::where($q, 'address', $search, or: true);
             });
         }
 
