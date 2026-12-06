@@ -1,4 +1,4 @@
-<x-layouts.guest>
+@component('layouts.guest')
     @php
         $buildingImages = [
             'images/home-page/hero-section.jpg',
@@ -247,4 +247,4 @@
             </div>
         </section>
     </div>
-</x-layouts.guest>
+@endcomponent
