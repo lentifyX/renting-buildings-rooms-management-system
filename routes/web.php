@@ -6,6 +6,7 @@ use App\Livewire\Admin\ReservationsManager;
 use App\Livewire\Admin\RoomsManager;
 use App\Livewire\Admin\SettingsManager;
 use App\Livewire\Admin\UsersManager;
+use App\Livewire\BookingLookup;
 use App\Livewire\ReservePage;
 use App\Livewire\ShowRooms;
 use Illuminate\Support\Facades\Blade;
@@ -19,9 +20,7 @@ Route::get('/rooms', ShowRooms::class)->name('rooms');
 
 Route::get('/reserve', ReservePage::class)->name('reserve');
 
-Route::get('/booking', function () {
-    return view('welcome');
-})->name('booking.lookup');
+Route::get('/booking', BookingLookup::class)->name('booking.lookup');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
