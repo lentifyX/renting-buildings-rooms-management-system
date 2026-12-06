@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\Admin\AdminBuildingController;
+use App\Http\Controllers\Api\Admin\AdminReservationController;
 use App\Http\Controllers\Api\Admin\AdminRoomController;
 use App\Http\Controllers\Api\Admin\AdminSettingController;
 use App\Http\Controllers\Api\Admin\AdminUserController;
@@ -54,6 +55,10 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function ()
     Route::get('/settings', [AdminSettingController::class, 'index']);
     Route::put('/settings', [AdminSettingController::class, 'update']);
 
-    // Explicitly ensure statuses endpoints do not exist by not defining them.
+    Route::get('/reservations', [AdminReservationController::class, 'index']);
+    Route::post('/reservations', [AdminReservationController::class, 'store']);
+    Route::get('/reservations/{reservation}', [AdminReservationController::class, 'show']);
+    Route::put('/reservations/{reservation}', [AdminReservationController::class, 'update']);
+    Route::patch('/reservations/{reservation}/status', [AdminReservationController::class, 'updateStatus']);
+    Route::delete('/reservations/{reservation}', [AdminReservationController::class, 'destroy']);
 });
-
