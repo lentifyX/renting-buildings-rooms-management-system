@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\Admin\AdminRoomController;
 use App\Http\Controllers\Api\Admin\AdminSettingController;
 use App\Http\Controllers\Api\Admin\AdminUserController;
 use App\Http\Controllers\Api\Auth\AuthApiController;
+use App\Http\Controllers\Api\Buyer\BuyerReservationController;
 use App\Http\Controllers\Api\Public\PublicBuildingController;
 use App\Http\Controllers\Api\Public\PublicReservationController;
 use App\Http\Controllers\Api\Public\PublicRoomController;
@@ -33,6 +34,12 @@ Route::get('/buildings', [PublicBuildingController::class, 'index']);
 Route::get('/rooms', [PublicRoomController::class, 'index']);
 Route::get('/rooms/{id}', [PublicRoomController::class, 'show']);
 Route::get('/reservations/lookup/{bookingCode}', [PublicReservationController::class, 'lookup']);
+
+Route::prefix('buyer')->middleware('auth:sanctum')->group(function () {
+    Route::get('/reservations', [BuyerReservationController::class, 'index']);
+    Route::get('/reservations/{bookingCode}', [BuyerReservationController::class, 'show']);
+    Route::patch('/reservations/{bookingCode}/cancel', [BuyerReservationController::class, 'cancel']);
+});
 
 // Admin API
 Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function () {

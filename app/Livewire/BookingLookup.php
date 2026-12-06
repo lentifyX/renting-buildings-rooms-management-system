@@ -16,6 +16,16 @@ class BookingLookup extends Component
 
     public ?string $missingCode = null;
 
+    public function mount(ReservationLookupService $lookup): void
+    {
+        $code = request()->query('code');
+
+        if (is_string($code) && preg_match('/^[a-z0-9]{5}$/i', $code) === 1) {
+            $this->bookingCode = strtoupper($code);
+            $this->lookupReservation($lookup);
+        }
+    }
+
     public function lookupReservation(ReservationLookupService $lookup): void
     {
         $this->reservationId = null;

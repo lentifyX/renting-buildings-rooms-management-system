@@ -174,12 +174,12 @@ Dokumen ini menjadi panduan pengerjaan **4 anggota tim developer** (model **Per 
 - **Labels**: `feature`, `livewire`, `api`, `size: S`
 - **Konteks**: Aktor `buyer` yang login membutuhkan halaman khusus untuk menyimpan dan memantau seluruh transaksi booking miliknya secara persisten serta membatalkan booking `Pending`.
 - **Tasks**:
-  - [ ] Bangun halaman `/my-bookings` (`middleware auth`) dan Livewire `Buyer\MyBookings` sesuai `ui-reference/my-bookings.html` (header profil bersih tanpa label/badge `buyer` berulang, filter status, daftar booking milik `auth()->id()`, link struk ke `/booking?code=...`).
-  - [ ] Sediakan tombol `Cancel` mandiri yang hanya aktif jika status reservasi masih `Pending`, memanggil `ReservationBookingService::cancelByBuyer()`.
-  - [ ] Implementasikan endpoint API Buyer: `GET /api/buyer/reservations`, `GET /api/buyer/reservations/{bookingCode}`, dan `PATCH /api/buyer/reservations/{bookingCode}/cancel`.
+  - [x] Bangun halaman `/my-bookings` (`middleware auth`) dan Livewire `Buyer\MyBookings` sesuai `ui-reference/my-bookings.html` (header profil bersih tanpa label/badge `buyer` berulang, filter status, daftar booking milik `auth()->id()`, link struk ke `/booking?code=...`).
+  - [x] Sediakan tombol `Cancel` mandiri yang hanya aktif jika status reservasi masih `Pending`, memanggil `ReservationBookingService::cancelByBuyer()`.
+  - [x] Implementasikan endpoint API Buyer: `GET /api/buyer/reservations`, `GET /api/buyer/reservations/{bookingCode}`, dan `PATCH /api/buyer/reservations/{bookingCode}/cancel`.
 - **Acceptance Criteria (AC)**:
-  - [ ] Booking yang dibuat saat login otomatis masuk ke daftar `/my-bookings` dan `GET /api/buyer/reservations`.
-  - [ ] `buyer` dapat membatalkan reservasi `Pending` miliknya sendiri, namun mendapat `403` untuk booking milik user lain atau `422` jika status sudah bukan `Pending`.
+  - [x] Booking yang dibuat saat login otomatis masuk ke daftar `/my-bookings` dan `GET /api/buyer/reservations`.
+  - [x] `buyer` dapat membatalkan reservasi `Pending` miliknya sendiri, namun mendapat `403` untuk booking milik user lain atau `422` jika status sudah bukan `Pending`.
 - **Skenario Demo**: Login sebagai penyewa, buka `/my-bookings` melihat daftar transaksi tersimpan, filter berdasarkan status, lalu batalkan satu booking `Pending` dan tunjukkan statusnya berubah `Cancelled`.
 
 ---
