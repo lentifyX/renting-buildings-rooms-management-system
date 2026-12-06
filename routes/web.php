@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthController;
 use App\Livewire\Admin\BuildingsManager;
+use App\Livewire\Admin\ReservationsManager;
 use App\Livewire\Admin\RoomsManager;
 use App\Livewire\Admin\SettingsManager;
 use App\Livewire\Admin\UsersManager;
@@ -48,6 +49,7 @@ Route::prefix('admin')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/', function () {
         return redirect()->to('/admin/buildings');
     });
+    Route::get('/reservations', ReservationsManager::class)->name('admin.reservations');
     Route::get('/buildings', BuildingsManager::class)->name('admin.buildings');
     Route::get('/rooms', RoomsManager::class)->name('admin.rooms');
     Route::get('/users', UsersManager::class)->name('admin.users');
