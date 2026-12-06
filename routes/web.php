@@ -10,10 +10,37 @@ use App\Livewire\BookingLookup;
 use App\Livewire\Buyer\MyBookings;
 use App\Livewire\ReservePage;
 use App\Livewire\ShowRooms;
+use App\Models\Building;
+use App\Models\Room;
+use App\Models\Setting;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('index');
+    $buildings = Building::query()
+        ->active()
+        ->withCount([
+            'rooms as available_rooms_count' => fn ($query) => $query->where('is_available', true),
+        ])
+        ->orderBy('name')
+        ->get();
+    $availableRooms = Room::query()
+        ->where('is_available', true)
+        ->whereHas('building', fn ($query) => $query->where('is_active', true));
+    $featuredRooms = (clone $availableRooms)
+        ->with('building')
+        ->orderBy('room_price')
+        ->limit(3)
+        ->get();
+
+    return view('index', [
+        'buildings' => $buildings,
+        'featuredRooms' => $featuredRooms,
+        'activeBuildings' => $buildings->count(),
+        'readyRooms' => (clone $availableRooms)->count(),
+        'startingRate' => (clone $availableRooms)->min('room_price'),
+        'currency' => Setting::getValue('currency_symbol', '$'),
+        'defaultCheckIn' => Setting::getValue('default_check_in_time', '14:00'),
+    ]);
 })->name('home');
 
 Route::get('/rooms', ShowRooms::class)->name('rooms');

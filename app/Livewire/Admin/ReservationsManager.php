@@ -7,6 +7,7 @@ use App\Models\Room;
 use App\Models\Setting;
 use App\Models\Status;
 use App\Services\ReservationBookingService;
+use App\Support\CaseInsensitiveSearch;
 use App\Services\ReservationPricingService;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Layout;
@@ -184,13 +185,13 @@ class ReservationsManager extends Component
         $search = trim($this->search);
         if ($search !== '') {
             $query->where(function ($q) use ($search) {
-                $q->where('booking_code', 'ilike', "%{$search}%")
-                    ->orWhere('guest_name', 'ilike', "%{$search}%")
-                    ->orWhere('guest_email', 'ilike', "%{$search}%")
-                    ->orWhereHas('room', function ($roomQuery) use ($search) {
-                        $roomQuery->whereRaw('CAST(number AS TEXT) ILIKE ?', ["%{$search}%"])
-                            ->orWhere('name', 'ilike', "%{$search}%");
-                    });
+                CaseInsensitiveSearch::where($q, 'booking_code', $search);
+                CaseInsensitiveSearch::where($q, 'guest_name', $search, or: true);
+                CaseInsensitiveSearch::where($q, 'guest_email', $search, or: true);
+                $q->orWhereHas('room', function ($roomQuery) use ($search) {
+                    CaseInsensitiveSearch::where($roomQuery, 'number', $search, castToText: true);
+                    CaseInsensitiveSearch::where($roomQuery, 'name', $search, or: true);
+                });
             });
         }
 

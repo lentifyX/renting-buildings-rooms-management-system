@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Livewire\ShowRooms;
 use App\Models\Building;
 use App\Models\Room;
 use App\Models\Setting;
@@ -12,6 +13,7 @@ use App\Services\ReservationPricingService;
 use App\Services\RoomAvailabilityService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Validation\ValidationException;
+use Livewire\Livewire;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Tests\TestCase;
 
@@ -214,6 +216,14 @@ class IssueSevenReservationBookingTest extends TestCase
         $this->getJson('/api/rooms?check_in=2026-12-11&check_out=2026-12-13')
             ->assertOk()
             ->assertJsonPath('data.0.is_available_for_dates', false);
+
+        $this->getJson('/api/rooms?search=tEsT%20sUiTe')
+            ->assertOk()
+            ->assertJsonPath('data.0.name', 'Test Suite');
+
+        Livewire::test(ShowRooms::class)
+            ->set('search', 'tEsT sUiTe')
+            ->assertSee('Test Suite');
     }
 
     private function attributes(array $overrides = []): array

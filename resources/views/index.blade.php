@@ -170,7 +170,7 @@
                         </div>
                         <div class="flex items-center justify-between pt-3 mt-auto bg-surface-container-low/60 p-3 rounded-lg">
                             <span class="font-body-sm text-body-sm text-navy-light font-label-pill">{{ $building->city ?: 'Blue Rent District' }} • {{ $building->floors_count }} Floors</span>
-                            <a class="font-label-pill text-label-pill text-ocean-base hover:text-ocean-dark flex items-center gap-1 transition-colors" href="{{ url('/rooms?building=' . $building->id) }}">
+                            <a class="font-label-pill text-label-pill text-ocean-base hover:text-ocean-dark flex items-center gap-1 transition-colors" href="{{ url('/rooms?building_id=' . $building->id) }}">
                                 <span>Details</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span>
                             </a>
                         </div>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Room;
 use App\Services\RoomAvailabilityService;
+use App\Support\CaseInsensitiveSearch;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -44,14 +45,14 @@ class PublicRoomController extends Controller
         if ($request->filled('search')) {
             $search = trim((string) $request->search);
             $query->where(function ($q) use ($search) {
-                $q->where('name', 'ilike', "%{$search}%")
-                    ->orWhere('description', 'ilike', "%{$search}%")
-                    ->orWhere('bed_type', 'ilike', "%{$search}%")
-                    ->orWhere('number', 'ilike', "%{$search}%")
-                    ->orWhereHas('building', function ($bq) use ($search) {
-                        $bq->where('name', 'ilike', "%{$search}%")
-                            ->orWhere('number', 'ilike', "%{$search}%");
-                    });
+                CaseInsensitiveSearch::where($q, 'name', $search);
+                CaseInsensitiveSearch::where($q, 'description', $search, or: true);
+                CaseInsensitiveSearch::where($q, 'bed_type', $search, or: true);
+                CaseInsensitiveSearch::where($q, 'number', $search, or: true, castToText: true);
+                $q->orWhereHas('building', function ($bq) use ($search) {
+                    CaseInsensitiveSearch::where($bq, 'name', $search);
+                    CaseInsensitiveSearch::where($bq, 'number', $search, or: true, castToText: true);
+                });
             });
         }
 

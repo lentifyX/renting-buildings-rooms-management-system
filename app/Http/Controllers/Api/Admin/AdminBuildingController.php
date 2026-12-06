@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Building;
+use App\Support\CaseInsensitiveSearch;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -17,10 +18,10 @@ class AdminBuildingController extends Controller
         if ($request->filled('search')) {
             $search = trim((string) $request->search);
             $query->where(function ($q) use ($search) {
-                $q->where('name', 'ilike', "%{$search}%")
-                    ->orWhere('number', 'ilike', "%{$search}%")
-                    ->orWhere('city', 'ilike', "%{$search}%")
-                    ->orWhere('address', 'ilike', "%{$search}%");
+                CaseInsensitiveSearch::where($q, 'name', $search);
+                CaseInsensitiveSearch::where($q, 'number', $search, or: true);
+                CaseInsensitiveSearch::where($q, 'city', $search, or: true);
+                CaseInsensitiveSearch::where($q, 'address', $search, or: true);
             });
         }
 

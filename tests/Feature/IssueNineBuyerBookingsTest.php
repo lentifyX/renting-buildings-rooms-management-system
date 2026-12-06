@@ -70,6 +70,22 @@ class IssueNineBuyerBookingsTest extends TestCase
             ->assertDontSee($other->booking_code);
     }
 
+    public function test_homepage_loads_live_building_room_counts_and_catalog_links(): void
+    {
+        $reservation = $this->createReservation($this->buyer, 'A1B2C', Status::PENDING);
+        $buildingId = $reservation->room->building_id;
+
+        $this->get('/')
+            ->assertOk()
+            ->assertSeeText('1')
+            ->assertSee('Active Buildings')
+            ->assertSee('Ready Suites')
+            ->assertSee('$100')
+            ->assertSee('Building 1')
+            ->assertSee('/rooms?building_id='.$buildingId, false)
+            ->assertSee('Suite 1');
+    }
+
     public function test_buyer_can_filter_bookings_by_status_and_cancel_only_pending_ones(): void
     {
         $pending = $this->createReservation($this->buyer, 'A1B2C', Status::PENDING);

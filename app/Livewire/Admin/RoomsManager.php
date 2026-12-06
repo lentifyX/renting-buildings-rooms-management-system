@@ -4,6 +4,7 @@ namespace App\Livewire\Admin;
 
 use App\Models\Building;
 use App\Models\Room;
+use App\Support\CaseInsensitiveSearch;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
@@ -237,14 +238,14 @@ class RoomsManager extends Component
         if (trim($this->search) !== '') {
             $search = trim($this->search);
             $roomsQuery->where(function ($q) use ($search) {
-                $q->where('name', 'ilike', "%{$search}%")
-                    ->orWhere('description', 'ilike', "%{$search}%")
-                    ->orWhere('bed_type', 'ilike', "%{$search}%")
-                    ->orWhere('number', 'ilike', "%{$search}%")
-                    ->orWhereHas('building', function ($bq) use ($search) {
-                        $bq->where('name', 'ilike', "%{$search}%")
-                            ->orWhere('number', 'ilike', "%{$search}%");
-                    });
+                CaseInsensitiveSearch::where($q, 'name', $search);
+                CaseInsensitiveSearch::where($q, 'description', $search, or: true);
+                CaseInsensitiveSearch::where($q, 'bed_type', $search, or: true);
+                CaseInsensitiveSearch::where($q, 'number', $search, or: true, castToText: true);
+                $q->orWhereHas('building', function ($bq) use ($search) {
+                    CaseInsensitiveSearch::where($bq, 'name', $search);
+                    CaseInsensitiveSearch::where($bq, 'number', $search, or: true, castToText: true);
+                });
             });
         }
 
