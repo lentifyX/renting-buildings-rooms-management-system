@@ -4,7 +4,7 @@ Dokumen ini menjadi panduan pengerjaan **4 anggota tim developer** (model **Per 
 
 ---
 
-## Konteks Wajib (Constraints untuk Tim & AI Agent)
+## Konteks Wajib (Constraints untuk Tim)
 - **Framework**: 100% Full-Stack Laravel 10 (Blade + Livewire 3 + REST API Laravel Sanctum + Spatie Permission + Tailwind CSS + Vite).
 - **Database**: **PostgreSQL (`pgsql`, port `5432`)** — wajib menggunakan `ILIKE` atau `LOWER(...)` untuk pencarian case-insensitive dan tipe data `DECIMAL(10, 2)`, `DATE`, `BOOLEAN`, `INTEGER`, `TEXT`.
 - **Aktor (Hanya 2 Role)**:
